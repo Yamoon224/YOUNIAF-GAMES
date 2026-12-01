@@ -5,11 +5,14 @@ import { Button } from '@/components/ui/button';
 import { playableSlugs } from '@/data/games';
 import { findGame, loadCatalog } from '@/lib/catalog';
 import { AbidjanRun } from '@/games/abidjan-run/AbidjanRun';
+import { BusinessBattle, TuConnaisLAfrique } from '@/games/quiz/configs';
+import { CityGame } from '@/games/city/CityGame';
+import { CeoBossOuCatastrophe, PresidentMonPays } from '@/games/sim/configs';
 import { FoodTycoon } from '@/games/food-tycoon/FoodTycoon';
 import { Baccalaureat } from '@/games/baccalaureat/Baccalaureat';
 
 // Registre des jeux réellement jouables : un jeu n'y figure que s'il est terminé.
-const playable: Record<string, ComponentType> = { 'abidjan-run': AbidjanRun, 'baccalaureat-des-langues': Baccalaureat, 'africa-food-tycoon': FoodTycoon };
+const playable: Record<string, ComponentType> = { 'abidjan-run': AbidjanRun, 'baccalaureat-des-langues': Baccalaureat, 'africa-food-tycoon': FoodTycoon, 'tu-connais-lafrique': TuConnaisLAfrique, 'business-battle': BusinessBattle, 'ceo-boss-ou-catastrophe': CeoBossOuCatastrophe, 'president-mon-pays-mes-regles': PresidentMonPays, 'ma-cite-africaine': CityGame };
 
 export const Route = createFileRoute('/jouer/$slug')({
   loader: async ({ params }) => { const game = findGame(await loadCatalog(), params.slug); if (!game || !playable[params.slug] || !playableSlugs.includes(params.slug)) throw notFound(); return { game }; },

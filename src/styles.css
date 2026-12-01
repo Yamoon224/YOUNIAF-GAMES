@@ -426,3 +426,75 @@
 .admin-gamelist small { color: var(--muted-foreground); font-size: 11px; }
 .admin-gamelist li.selected button, .admin-gamelist button:hover { background: var(--secondary); border-color: var(--border); }
 @media (max-width: 800px) { .admin-games { grid-template-columns: 1fr; } .admin-gamelist { max-height: 240px; } }
+
+/* Quiz */
+.quiz-score { font-weight: 700; color: var(--gold); }
+.quiz-bar { height: 6px; border-radius: 3px; background: var(--secondary); overflow: hidden; }
+.quiz-bar i { display: block; height: 100%; background: var(--primary); transition: width .25s linear; }
+.quiz-question { font-family: var(--font-sans) !important; font-size: 20px !important; line-height: 1.35; text-transform: none !important; color: var(--foreground) !important; }
+.quiz-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.quiz-choice { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; text-align: left; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); font-weight: 600; }
+.quiz-choice > span:nth-child(2) { flex: 1; }
+.quiz-choice:not(:disabled):hover { border-color: var(--primary); }
+.quiz-key { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--background); font-size: 12px; color: var(--muted-foreground); }
+.quiz-choice.right { border-color: var(--success); background: color-mix(in oklab, var(--success) 22%, var(--secondary)); }
+.quiz-choice.wrong { border-color: var(--destructive); background: color-mix(in oklab, var(--destructive) 22%, var(--secondary)); }
+.quiz-choice.dim { opacity: .5; }
+.quiz-feedback { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.quiz-feedback small { color: var(--muted-foreground); }
+.quiz-review { width: 100%; max-width: 640px; text-align: left; }
+.quiz-review summary { cursor: pointer; font-weight: 600; }
+.quiz-review ul { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 10px; }
+.quiz-review li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--secondary); font-size: 13px; }
+.quiz-review small { color: var(--muted-foreground); }
+@media (max-width: 700px) { .quiz-choices { grid-template-columns: 1fr; } .quiz-question { font-size: 17px !important; } }
+
+/* CEO : Boss ou Catastrophe ? */
+.sim-gauges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+.sim-gauge { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.sim-gauge.low { border-color: var(--destructive); }
+.sim-gauge-head { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.sim-gauge-head span { flex: 1; color: var(--muted-foreground); }
+.sim-gauge-head strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+.sim-gauge-head em { font-style: normal; font-size: 12px; font-weight: 700; }
+.sim-meter { height: 6px; border-radius: 3px; background: var(--secondary); overflow: hidden; }
+.sim-meter i { display: block; height: 100%; background: var(--gold); transition: width .5s ease; }
+.sim-gauge.low .sim-meter i { background: var(--destructive); }
+.sim-theme { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--primary); font-weight: 700; }
+.sim-title { font-family: var(--font-display); font-size: 28px; text-transform: uppercase; color: var(--gold); }
+.sim-text { font-size: 16px; line-height: 1.5; max-width: 62ch; }
+.sim-choices { display: grid; gap: 10px; }
+.sim-choice { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; text-align: left; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); }
+.sim-choice:hover { border-color: var(--primary); }
+.sim-choice-body { display: flex; flex-direction: column; gap: 6px; }
+.sim-hints { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-hints span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--background); }
+.sim-hints .up { color: var(--success); }
+.sim-hints .down { color: var(--destructive); }
+.sim-hints .risk { color: var(--gold); }
+@media (max-width: 700px) { .sim-gauges { grid-template-columns: repeat(2, 1fr); } .sim-title { font-size: 22px; } }
+
+/* Ma cité africaine */
+.city-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.city-board { display: flex; flex-direction: column; gap: 10px; }
+.city-grid { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: oklch(.2 .02 60); }
+.city-cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--border); background: var(--card); font-size: clamp(16px, 4.2vw, 30px); color: var(--foreground); }
+.city-cell:not(.built):not(:disabled):hover, .city-cell:not(.built):focus-visible { border-color: var(--primary); background: var(--secondary); }
+.city-cell.built { background: var(--secondary); cursor: default; }
+.city-cell i { position: absolute; right: 3px; bottom: 1px; font-style: normal; font-size: 10px; font-weight: 700; }
+.city-cell.good { box-shadow: inset 0 -3px 0 var(--success); }
+.city-cell.mid { box-shadow: inset 0 -3px 0 var(--gold); }
+.city-cell.bad { box-shadow: inset 0 -3px 0 var(--destructive); }
+.city-final { max-width: 320px; }
+.city-info { min-height: 3.2em; font-size: 13px; color: var(--muted-foreground); }
+.city-info span { display: inline-flex; align-items: center; gap: 2px; margin-right: 6px; }
+.city-side { display: flex; flex-direction: column; gap: 10px; }
+.city-palette { display: grid; gap: 6px; }
+.city-pick { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); font-size: 20px; }
+.city-pick.active { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 18%, var(--secondary)); }
+.city-pick:disabled { opacity: .45; }
+.city-pick-body { display: flex; flex-direction: column; font-size: 14px; }
+.city-pick-body small { font-size: 11px; color: var(--muted-foreground); }
+.city-desc { font-size: 12px; color: var(--muted-foreground); }
+.city-turn { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+@media (max-width: 800px) { .city-layout { grid-template-columns: 1fr; } .city-palette { grid-template-columns: repeat(2, 1fr); } }

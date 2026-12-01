@@ -1,0 +1,62 @@
+import type { RawQuestion } from '../engine';
+
+// Banque « Business Battle » : entrepreneuriat, finance et économie africaine. d : 1 = facile, 2 = moyen, 3 = difficile.
+// À faire relire avant le lancement (surtout les chiffres, les dates et les institutions).
+export const businessBank: RawQuestion[] = [
+  // ---------- Faciles ----------
+  { d: 1, q: 'Que signifie « chiffre d’affaires » ?', a: 'Le total des ventes d’une entreprise', w: ['Le bénéfice après impôts', 'Le salaire du patron', 'Le prix d’achat des produits'] },
+  { d: 1, q: 'Comment calcule-t-on un bénéfice ?', a: 'Recettes − dépenses', w: ['Recettes + dépenses', 'Dépenses − recettes', 'Recettes ÷ dépenses'] },
+  { d: 1, q: 'Quel document présente un projet d’entreprise, ses objectifs et ses prévisions financières ?', a: 'Le business plan', w: ['Le bilan de santé', 'Le bon de commande', 'Le contrat de travail'] },
+  { d: 1, q: 'Qu’est-ce qu’une startup ?', a: 'Une jeune entreprise innovante à fort potentiel de croissance', w: ['Une entreprise en faillite', 'Une grande multinationale', 'Une administration publique'] },
+  { d: 1, q: 'À quoi sert le « mobile money » ?', a: 'Envoyer, recevoir et payer de l’argent depuis un téléphone', w: ['Recharger uniquement la batterie', 'Acheter des forfaits sans payer', 'Emprunter à la banque centrale'] },
+  { d: 1, q: 'Un commerçant achète un article 500 FCFA et le vend 800 FCFA. Que réalise-t-il ?', a: 'Une marge', w: ['Une perte', 'Une dette', 'Une taxe'] },
+  { d: 1, q: 'Que signifie le sigle « PME » ?', a: 'Petites et moyennes entreprises', w: ['Prêt à moyen échéancier', 'Prix moyen estimé', 'Production mensuelle équilibrée'] },
+  { d: 1, q: 'Comment fonctionne une tontine ?', a: 'Les membres cotisent régulièrement et chacun reçoit à tour de rôle la somme collectée', w: ['Les membres investissent tous en Bourse', 'Un seul membre garde tout l’argent', 'Les membres s’échangent leurs entreprises'] },
+  { d: 1, q: 'Quelle monnaie est utilisée dans les pays de l’UEMOA, comme la Côte d’Ivoire et le Sénégal ?', a: 'Le franc CFA (XOF)', w: ['Le naira', 'Le cedi', 'Le rand'] },
+  { d: 1, q: 'Comment appelle-t-on l’argent mis de côté pour plus tard ?', a: 'L’épargne', w: ['La dette', 'La taxe', 'La facture'] },
+  { d: 1, q: 'À quoi sert une facture ?', a: 'À demander le paiement d’une vente ou d’un service', w: ['À recruter un salarié', 'À créer une marque', 'À calculer la météo'] },
+  { d: 1, q: 'Que regroupe le marketing ?', a: 'Les actions pour connaître, attirer et fidéliser les clients', w: ['La fabrication des produits', 'La gestion des salaires', 'Le transport des marchandises'] },
+  { d: 1, q: 'Que fait un fournisseur ?', a: 'Il livre des produits ou des matières à l’entreprise', w: ['Il contrôle les impôts', 'Il embauche les clients', 'Il fixe le salaire minimum'] },
+  { d: 1, q: 'Qu’est-ce qu’un investisseur ?', a: 'Quelqu’un qui met de l’argent dans un projet en espérant un gain futur', w: ['Quelqu’un qui dépense sans compter', 'Quelqu’un qui vend uniquement à l’étranger', 'Quelqu’un qui travaille sans être payé'] },
+  { d: 1, q: 'Qu’est-ce qui détermine principalement le prix dans une économie de marché ?', a: 'L’offre et la demande', w: ['La couleur du produit', 'Le nombre de vendeurs uniquement', 'Le gouvernement exclusivement'] },
+
+  // ---------- Moyennes ----------
+  { d: 2, q: 'Que signifie l’analyse SWOT (ou FFOM) ?', a: 'Forces, faiblesses, opportunités, menaces', w: ['Stocks, ventes, objectifs, taux', 'Services, clients, offres, tarifs', 'Stratégie, salaires, organisation, marché'] },
+  { d: 2, q: 'Qu’est-ce que le seuil de rentabilité ?', a: 'Le niveau de ventes à partir duquel l’entreprise ne perd plus d’argent', w: ['Le salaire minimum légal', 'Le prix le plus bas du marché', 'Le montant maximum d’un prêt'] },
+  { d: 2, q: 'Que sont les « 4 P » du marketing mix ?', a: 'Produit, prix, place (distribution), promotion', w: ['Personnel, profit, production, patron', 'Plan, publicité, poste, paie', 'Prêt, projet, prime, panier'] },
+  { d: 2, q: 'Qu’est-ce qu’une levée de fonds ?', a: 'Chercher des investisseurs pour financer le développement de l’entreprise', w: ['Réduire le prix de vente', 'Fermer temporairement l’entreprise', 'Payer ses impôts en avance'] },
+  { d: 2, q: 'Qu’est-ce qu’un « pitch » ?', a: 'Une présentation courte et convaincante d’un projet', w: ['Un contrat de vente', 'Un impôt sur les sociétés', 'Un logiciel de comptabilité'] },
+  { d: 2, q: 'Qu’est-ce qu’un MVP (produit minimum viable) ?', a: 'Une première version simple d’un produit pour tester l’idée auprès de vrais clients', w: ['Le meilleur vendeur de l’année', 'Un produit vendu au prix maximum', 'Un produit sans aucun défaut'] },
+  { d: 2, q: 'À quoi sert l’OHADA ?', a: 'À harmoniser le droit des affaires entre ses États membres africains', w: ['À fixer le prix du pétrole', 'À organiser la Coupe d’Afrique des nations', 'À financer les écoles primaires'] },
+  { d: 2, q: 'Dans quelle ville se trouve le siège de la BRVM, la Bourse régionale des valeurs mobilières de l’UEMOA ?', a: 'Abidjan', w: ['Dakar', 'Lomé', 'Ouagadougou'] },
+  { d: 2, q: 'Quel objectif poursuit la ZLECAf (Zone de libre-échange continentale africaine) ?', a: 'Créer un grand marché africain en réduisant les barrières douanières', w: ['Créer une armée africaine commune', 'Supprimer les frontières politiques', 'Imposer une langue unique en Afrique'] },
+  { d: 2, q: 'Jumia est une entreprise africaine connue pour…', a: 'Le commerce en ligne', w: ['La téléphonie mobile', 'La brasserie', 'Le transport aérien'] },
+  { d: 2, q: 'Paystack et Flutterwave sont des startups africaines spécialisées dans…', a: 'Les paiements en ligne', w: ['L’agriculture', 'La musique', 'La construction'] },
+  { d: 2, q: 'Que propose la microfinance ?', a: 'De petits crédits et des services d’épargne à ceux que les banques classiques servent peu', w: ['Des prêts réservés aux multinationales', 'Des assurances automobiles uniquement', 'Des actions cotées en Bourse'] },
+  { d: 2, q: 'Que signifie le financement participatif (crowdfunding) ?', a: 'Un grand nombre de personnes financent chacune une petite part d’un projet', w: ['Une banque finance seule tout le projet', 'L’État rembourse toutes les dettes', 'Les employés prêtent leur salaire au patron'] },
+  { d: 2, q: 'Le groupe Dangote est notamment un grand producteur africain de…', a: 'Ciment', w: ['Café', 'Voitures', 'Ordinateurs'] },
+  { d: 2, q: 'Que désigne le « prix de revient » d’un produit ?', a: 'L’ensemble des coûts pour le fabriquer ou l’acheter et le mettre en vente', w: ['Le prix affiché en promotion', 'Le prix payé par le client final', 'Le prix fixé par l’État'] },
+  { d: 2, q: 'Lequel de ces coûts est un coût fixe ?', a: 'Le loyer du local', w: ['Les matières premières consommées', 'Les commissions sur ventes', 'L’emballage des produits'] },
+  { d: 2, q: 'Que désigne le secteur informel ?', a: 'Des activités économiques peu ou pas déclarées et peu encadrées par l’État', w: ['Les grandes banques internationales', 'Les entreprises cotées en Bourse', 'Les administrations publiques'] },
+  { d: 2, q: 'Qu’est-ce que l’inflation ?', a: 'Une hausse générale et durable des prix', w: ['Une baisse générale des prix', 'Une hausse des salaires uniquement', 'Une augmentation des exportations'] },
+  { d: 2, q: 'Qu’est-ce qu’un actionnaire ?', a: 'Une personne qui possède une part (une action) du capital d’une entreprise', w: ['Un employé du service client', 'Un fournisseur de matières premières', 'Un inspecteur des impôts'] },
+  { d: 2, q: 'Quelle est la différence entre le chiffre d’affaires et le bénéfice ?', a: 'Le chiffre d’affaires est le total des ventes, le bénéfice est ce qui reste après les charges', w: ['Ils désignent exactement la même chose', 'Le bénéfice est le total des ventes', 'Le chiffre d’affaires est ce qui reste après les impôts'] },
+  { d: 2, q: 'Dans quel pays est né le service de paiement mobile M-Pesa ?', a: 'Le Kenya', w: ['Le Nigeria', 'Le Ghana', 'L’Afrique du Sud'] },
+  { d: 2, q: 'Quelle organisation promeut l’intégration économique de l’Afrique de l’Ouest, du Nigeria au Sénégal ?', a: 'La CEDEAO', w: ['La SADC', 'La CEMAC', 'L’OPEP'] },
+
+  // ---------- Difficiles ----------
+  { d: 3, q: 'Dans quelle ville se trouve le siège de la BCEAO, la banque centrale de l’UEMOA ?', a: 'Dakar', w: ['Abidjan', 'Bamako', 'Lomé'] },
+  { d: 3, q: 'Quelle société de téléphonie mobile africaine Mo Ibrahim a-t-il fondée ?', a: 'Celtel', w: ['MTN', 'Orange', 'Econet'] },
+  { d: 3, q: 'Quel entrepreneur zimbabwéen a fondé Econet Wireless ?', a: 'Strive Masiyiwa', w: ['Mo Ibrahim', 'Aliko Dangote', 'Patrice Motsepe'] },
+  { d: 3, q: 'Patrice Motsepe, milliardaire sud-africain, a bâti sa fortune dans quel secteur ?', a: 'Les mines', w: ['La musique', 'L’aviation', 'La grande distribution alimentaire'] },
+  { d: 3, q: 'Tony Elumelu, qui défend le concept d’« Africapitalism », a dirigé quelle banque panafricaine ?', a: 'UBA (United Bank for Africa)', w: ['Ecobank', 'Access Bank', 'Standard Bank'] },
+  { d: 3, q: 'En quelle année le service M-Pesa a-t-il été lancé au Kenya ?', a: '2007', w: ['2001', '2012', '2015'] },
+  { d: 3, q: 'Combien d’États membres compte l’OHADA ?', a: '17', w: ['8', '12', '25'] },
+  { d: 3, q: 'Que signifie le sigle UEMOA ?', a: 'Union économique et monétaire ouest-africaine', w: ['Union européenne des marchés d’Orient et d’Afrique', 'Union des États et mines de l’Ouest africain', 'Union économique des marchés ouverts d’Afrique'] },
+  { d: 3, q: 'Quel pays abrite la plus grande place boursière d’Afrique, la Bourse de Johannesburg ?', a: 'L’Afrique du Sud', w: ['Le Nigeria', 'L’Égypte', 'Le Maroc'] },
+  { d: 3, q: 'Que signifie l’indicateur ROI ?', a: 'Retour sur investissement', w: ['Revenu d’origine intérieure', 'Registre des opérations internes', 'Rapport sur l’organisation industrielle'] },
+  { d: 3, q: 'Qu’appelle-t-on une « licorne » dans le monde des startups ?', a: 'Une startup valorisée à plus d’un milliard de dollars', w: ['Une startup en faillite', 'Une startup qui n’a pas de clients', 'Une startup détenue par l’État'] },
+  { d: 3, q: 'Quelle zone monétaire utilise le franc CFA en Afrique centrale ?', a: 'La CEMAC', w: ['L’UEMOA', 'La CEDEAO', 'La SADC'] },
+  { d: 3, q: 'Dans quelle ville se trouve aujourd’hui le siège de la Banque africaine de développement ?', a: 'Abidjan', w: ['Dakar', 'Nairobi', 'Johannesburg'] },
+  { d: 3, q: 'Quel secteur occupe le plus grand nombre de personnes en Afrique subsaharienne ?', a: 'L’agriculture', w: ['L’industrie lourde', 'Les services financiers', 'La technologie'] },
+];

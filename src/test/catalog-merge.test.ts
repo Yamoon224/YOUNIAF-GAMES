@@ -15,9 +15,9 @@ describe('Fusion du catalogue et des réglages admin', () => {
     const g = findGame(m, 'a-definir-11'); expect(g?.name).toBe('Quiz Savane'); expect(g?.category).toBe('challenge'); expect(g?.status).toBe('Bientôt disponible');
   });
   it('un jeu non jouable ne peut jamais s’afficher « Disponible »', () => {
-    const m = mergeCatalog(games, [ov('a-definir-11', { name: 'Faux jeu', status: 'Disponible' }), ov('ma-cite-africaine', { status: 'Disponible' })]);
+    const m = mergeCatalog(games, [ov('a-definir-11', { name: 'Faux jeu', status: 'Disponible' }), ov('the-bible-labyrinth', { status: 'Disponible' })]);
     expect(m.find(g => g.slug === 'a-definir-11')?.status).toBe('Bientôt disponible');
-    expect(m.find(g => g.slug === 'ma-cite-africaine')?.status).toBe('Bientôt disponible');
+    expect(m.find(g => g.slug === 'the-bible-labyrinth')?.status).toBe('Bientôt disponible');
   });
   it('un jeu désactivé disparaît du public et de sa fiche', () => {
     const m = mergeCatalog(games, [ov('abidjan-run', { is_active: false })]);
