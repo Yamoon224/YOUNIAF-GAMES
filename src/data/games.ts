@@ -20,9 +20,13 @@ export type Game = {
   id: number; slug: string; name: string | null; description: string;
   category: UniverseSlug | null; status: GameStatus; image: string | null;
   difficulty: string | null; duration: string | null; players: string | null; rules: string | null;
+  /** Renseigné par la fusion avec les réglages admin : false = jeu désactivé (masqué du public). */
+  active?: boolean;
 };
+/** Jeux dont le code de jeu existe réellement : seuls ceux-ci peuvent être « Disponible ». À compléter à chaque nouveau jeu livré. */
+export const playableSlugs: string[] = ['abidjan-run', 'baccalaureat-des-langues', 'africa-food-tycoon'];
 const definitions: Pick<Game, 'slug' | 'name' | 'description' | 'category' | 'status' | 'image'>[] = [
-  { slug: 'africa-food-tycoon', name: 'Africa Food Tycoon', description: 'La gastronomie africaine rencontre l’esprit d’entreprise. Un univers de saveurs et d’ambition à découvrir.', category: 'simulation', status: 'En développement', image: food },
+  { slug: 'africa-food-tycoon', name: 'Africa Food Tycoon', description: 'La gastronomie africaine rencontre l’esprit d’entreprise. Un univers de saveurs et d’ambition à découvrir.', category: 'simulation', status: 'Disponible', image: food },
   { slug: 'ceo-boss-ou-catastrophe', name: 'CEO : Boss ou Catastrophe ?', description: 'L’ambition, les décisions et la vie d’entreprise au cœur d’une expérience de simulation.', category: 'simulation', status: 'Bientôt disponible', image: ceo },
   { slug: 'baccalaureat-des-langues', name: 'Baccalauréat des langues', description: 'Célébrez la diversité des langues et la richesse des mots. Un voyage culturel qui éveille la curiosité.', category: 'world', status: 'Disponible', image: languages },
   { slug: 'president-mon-pays-mes-regles', name: 'Président : Mon pays, mes règles.', description: 'Une autre perspective sur le pouvoir, les responsabilités et l’avenir d’un pays.', category: 'simulation', status: 'Bientôt disponible', image: ceo },
@@ -35,6 +39,10 @@ const definitions: Pick<Game, 'slug' | 'name' | 'description' | 'category' | 'st
 ];
 // Fiches détaillées des jeux réellement jouables (aucune règle n'est annoncée pour les autres).
 const playableDetails: Record<string, Pick<Game, 'difficulty' | 'duration' | 'players' | 'rules'>> = {
+  'africa-food-tycoon': {
+    difficulty: 'Moyenne', duration: '10 à 15 minutes', players: '1 joueur',
+    rules: 'Dirigez un maquis pendant 14 jours avec 60 000 FCFA et visez 400 000 FCFA de trésorerie. Chaque matin, choisissez les plats à cuisiner, le nombre de portions et leurs prix, en tenant compte de l’événement du jour (pluie, fête, pénurie de gaz…). Les portions invendues sont perdues. Des prix trop élevés font fuir les clients ; un manque de plats ou de capacité abîme votre réputation. Une bonne réputation débloque de nouveaux plats (attiéké-poisson, kedjenou, foutou) et attire plus de clients. Investissez dans un cuisinier ou une terrasse pour servir davantage, sans oublier le loyer et les salaires. Attention : une trésorerie inférieure au loyer signifie la faillite.',
+  },
   'baccalaureat-des-langues': {
     difficulty: 'Moyenne', duration: '3 à 5 minutes', players: '1 joueur',
     rules: 'Trois manches de 60 secondes. À chaque manche, une lettre est tirée au sort : trouvez un mot africain commençant par cette lettre pour chacune des cinq catégories (pays, ville, langue, plat ou boisson, animal). Chaque bonne réponse rapporte 10 points ; si les cinq catégories sont justes, chaque seconde restante vous rapporte 1 point de plus. La correction montre des exemples. Les réponses sont comparées à une liste : un mot juste mais absent de la liste peut ne pas être reconnu.',

@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { LayoutGrid, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { filterGames, games, universes, type UniverseSlug } from '@/data/games';
+import { filterGames, universes, type UniverseSlug } from '@/data/games';
+import { useCatalog } from '@/lib/catalog';
 import { GameCard } from './game-card';
 
 export function Catalog({ initialCategory = '' }: { initialCategory?: UniverseSlug | '' }) {
+  const { games } = useCatalog();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>(initialCategory);
   const [status, setStatus] = useState('');

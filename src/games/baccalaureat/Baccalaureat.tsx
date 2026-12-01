@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, Check, CircleHelp, Play, RotateCcw, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ScoreSaver } from '@/components/platform/score-saver';
 import { categories } from './data';
 import { ROUNDS, ROUND_SECONDS, examples, pickLetters, scoreRound, type RoundResult } from './engine';
 
@@ -23,11 +24,13 @@ export function Baccalaureat() {
   const [record, setRecord] = useState(false);
   const answersRef = useRef(answers); answersRef.current = answers;
   const deadline = useRef(0);
+  const startedAt = useRef(0);
+  const [runId, setRunId] = useState(0);
 
   useEffect(() => setBest(readBest()), []);
 
   const start = useCallback(() => {
-    setLetters(pickLetters(ROUNDS)); setRound(0); setResults([]); setHistory([]); setRecord(false); beginRound();
+    setLetters(pickLetters(ROUNDS)); setRound(0); setResults([]); setHistory([]); setRecord(false); startedAt.current = Date.now(); setRunId(n => n + 1); beginRound();
   }, []);
   function beginRound() { setAnswers({}); deadline.current = Date.now() + ROUND_SECONDS * 1000; setLeft(ROUND_SECONDS); setPhase('playing'); }
 
@@ -104,6 +107,7 @@ export function Baccalaureat() {
         <h2>Partie terminée</h2>
         <p className="game-final">Score : <strong>{total}</strong> / {ROUNDS * (categories.length * 10 + ROUND_SECONDS)}</p>
         {record ? <p className="game-record">Nouveau record !</p> : <p>Record : {best}</p>}
+        <ScoreSaver key={runId} game="baccalaureat-des-langues" score={total} durationS={(Date.now() - startedAt.current) / 1000} />
         <div className="game-overlay-buttons"><Button size="lg" onClick={start}><RotateCcw size={16} />Rejouer</Button><Button asChild size="lg" variant="outline"><Link to="/jeux">Retour au catalogue</Link></Button></div>
       </div>}
     </section>

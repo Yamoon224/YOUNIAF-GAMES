@@ -326,3 +326,103 @@
 .bac-review li div { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .bac-review small { color: var(--muted-foreground); font-size: 12px; }
 @media (max-width: 700px) { .bac-fields { grid-template-columns: 1fr; } .bac-panel { padding: 16px; } .bac-panel h2 { font-size: 22px; } }
+
+/* Africa Food Tycoon */
+.ft { display: flex; flex-direction: column; gap: 14px; }
+.ft-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.ft-stats > div { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.ft-stats span { font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+.ft-stats strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+.ft-stats i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--gold); }
+.ft-event { padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--secondary); font-size: 14px; }
+.ft-event-party, .ft-event-cheap { border-color: var(--success); }
+.ft-event-rain, .ft-event-gas { border-color: var(--destructive); }
+.ft-dishes { display: grid; gap: 8px; list-style: none; padding: 0; }
+.ft-dishes li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: var(--radius-md); background: var(--secondary); }
+.ft-locked { opacity: .55; }
+.ft-dish-name { display: flex; flex-direction: column; gap: 2px; }
+.ft-dish-name small { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
+.ft-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.ft-stepper { display: flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); }
+.ft-stepper span { min-width: 108px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ft-stepper button { display: grid; place-items: center; width: 40px; height: 40px; color: var(--foreground); }
+.ft-stepper button:active { background: var(--primary); color: var(--primary-foreground); }
+.ft-ad { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.ft-summary { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted-foreground); }
+.ft-summary strong { color: var(--foreground); }
+.ft-error { color: var(--destructive) !important; font-size: 13px; }
+.ft-report, .ft-tips { display: grid; gap: 6px; list-style: none; padding: 0; }
+.ft-report li { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: var(--radius-md); background: var(--secondary); font-size: 14px; }
+.ft-tips li { font-size: 13px; color: var(--muted-foreground); }
+.ft-gain strong, li.ft-gain { color: var(--success) !important; }
+.ft-loss strong { color: var(--destructive); }
+@media (max-width: 700px) { .ft-stats { grid-template-columns: repeat(2, 1fr); } .ft-controls { width: 100%; } .ft-stepper { flex: 1; } .ft-stepper span { flex: 1; min-width: 0; } }
+
+/* Comptes, classement, profil */
+.auth-form { display: grid; gap: 12px; }
+.auth-form label, .profile-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.auth-form input, .profile-form input { height: 44px; padding-inline: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 16px; }
+.auth-info { color: var(--success); font-size: 13px; }
+.auth-switch { margin-top: 4px; font-size: 13px; color: var(--primary); text-decoration: underline; }
+.score-note { font-size: 13px; color: var(--muted-foreground); }
+.score-ok { color: var(--success) !important; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.board-tabs { display: flex; gap: 8px; overflow-x: auto; padding-block: 4px 16px; }
+.board-tabs button { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--secondary); font-size: 13px; font-weight: 600; }
+.board-tabs button.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.board-loading { padding: 40px 0; text-align: center; color: var(--muted-foreground); }
+.board { list-style: none; padding: 0; display: grid; gap: 6px; padding-bottom: 56px; }
+.board li { display: grid; grid-template-columns: 40px 36px 1fr auto; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--card); border: 1px solid var(--border); }
+.board li:nth-child(-n+3) .board-rank { color: var(--gold); }
+.board-me { border-color: var(--primary) !important; }
+.board-rank { font-family: var(--font-display); font-size: 22px; }
+.board-avatar { font-size: 22px; }
+.board-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.profile { display: flex; flex-direction: column; gap: 16px; padding-bottom: 56px; max-width: 860px; }
+.profile-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.profile-head > div { flex: 1; }
+.profile-head h1 { font-family: var(--font-display); font-size: 34px; }
+.profile-avatar { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--secondary); font-size: 38px; }
+.avatar-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.avatar-picker button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--border); background: var(--secondary); font-size: 24px; }
+.avatar-picker button.active { border-color: var(--primary); }
+.profile-form { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.profile-form label { flex: 1; min-width: 200px; }
+.badges { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.badges li { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: var(--radius-md); border: 1px dashed var(--border); opacity: .5; }
+.badges li.earned { opacity: 1; border: 1px solid var(--gold); }
+.badges small { color: var(--muted-foreground); font-size: 12px; }
+
+/* Administration */
+.announcement { padding: 8px 16px; text-align: center; font-size: 13px; font-weight: 600; background: var(--primary); color: var(--primary-foreground); }
+.admin { display: flex; flex-direction: column; gap: 14px; padding-bottom: 56px; }
+.admin h1 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 34px; text-transform: uppercase; }
+.admin-stack { display: flex; flex-direction: column; gap: 16px; }
+.admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.admin-tiles > div { display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.admin-tiles span { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground); }
+.admin-tiles strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.admin-tiles small { font-size: 12px; color: var(--muted-foreground); }
+.admin-bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; }
+.admin-bars > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.admin-bars i { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--primary); }
+.admin-bars span { font-size: 10px; color: var(--muted-foreground); }
+.admin-scroll { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th { text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
+.admin-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.admin-banned { opacity: .6; }
+.admin-note { font-size: 12px; color: var(--muted-foreground); }
+.admin-search { display: flex; gap: 8px; }
+.admin-search input, .admin-field input:not([type=checkbox]):not([type=file]), .admin-field select, .admin-field textarea { width: 100%; min-height: 42px; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 14px; }
+.admin-search input { flex: 1; }
+.admin-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.admin-form { display: flex; flex-direction: column; gap: 12px; }
+.admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.admin-cover { max-width: 240px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+.admin-games { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px; align-items: start; }
+.admin-gamelist { list-style: none; padding: 0; display: grid; gap: 4px; max-height: 70vh; overflow-y: auto; }
+.admin-gamelist button { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; text-align: left; border-radius: var(--radius-md); border: 1px solid transparent; }
+.admin-gamelist small { color: var(--muted-foreground); font-size: 11px; }
+.admin-gamelist li.selected button, .admin-gamelist button:hover { background: var(--secondary); border-color: var(--border); }
+@media (max-width: 800px) { .admin-games { grid-template-columns: 1fr; } .admin-gamelist { max-height: 240px; } }

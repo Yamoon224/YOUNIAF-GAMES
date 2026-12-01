@@ -3,7 +3,8 @@ import { ArrowRight, ArrowUpRight, Blocks, Compass, Flame, Gamepad2, Globe2, Hea
 import { Button } from '@/components/ui/button';
 import { GameCard } from '@/components/platform/game-card';
 import { UniverseCard } from '@/components/platform/universe-card';
-import { featuredGames, heroImage, universes } from '@/data/games';
+import { heroImage, universes, type Game } from '@/data/games';
+import { useCatalog } from '@/lib/catalog';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -15,6 +16,8 @@ export const Route = createFileRoute('/')({
   ] }), component: Home,
 });
 function Home() {
+  const { games } = useCatalog();
+  const featuredGames = ['africa-food-tycoon', 'abidjan-run', 'baccalaureat-des-langues', 'ceo-boss-ou-catastrophe'].map(slug => games.find(g => g.slug === slug)).filter((g): g is Game => Boolean(g));
   return <>
     <section className="hero">
       <img className="hero-art" src={heroImage} alt="Une exploratrice face à une métropole africaine futuriste, entre lumière dorée et architecture violette" fetchPriority="high" />

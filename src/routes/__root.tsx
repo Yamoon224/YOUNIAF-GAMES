@@ -12,7 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteHeader, SiteFooter } from "@/components/platform/site-shell";
+import { AnnouncementBar, SiteHeader, SiteFooter } from "@/components/platform/site-shell";
+import { AuthProvider } from "@/lib/auth";
+import { AuthDialogProvider } from "@/components/platform/auth-dialog";
 
 function NotFoundComponent() {
   return (
@@ -127,10 +129,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <SiteHeader />
-      <main id="contenu"><Outlet /></main>
-      <SiteFooter />
+      <AuthProvider><AuthDialogProvider>
+        <a className="skip-link" href="#contenu">Aller au contenu</a>
+        <AnnouncementBar />
+        <SiteHeader />
+        <main id="contenu"><Outlet /></main>
+        <SiteFooter />
+      </AuthDialogProvider></AuthProvider>
     </QueryClientProvider>
   );
 }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowDown, ArrowLeft, ArrowUp, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ScoreSaver } from '@/components/platform/score-saver';
 import { H, W, initialState, jump, setDuck, step, type State } from './engine';
 import { draw } from './render';
 
@@ -17,7 +18,7 @@ export function AbidjanRun() {
   const [phase, setPhase] = useState<State['phase']>('ready');
   const [isPaused, setPaused] = useState(false);
   const [best, setBest] = useState(0);
-  const [final, setFinal] = useState({ score: 0, coins: 0, record: false });
+  const [final, setFinal] = useState({ score: 0, coins: 0, record: false, seconds: 0, id: 0 });
 
   useEffect(() => { const b = readBest(); bestRef.current = b; setBest(b); }, []);
 
@@ -46,7 +47,7 @@ export function AbidjanRun() {
         finished = true;
         const record = s.score > bestRef.current;
         if (record) { bestRef.current = s.score; setBest(s.score); writeBest(s.score); }
-        setFinal({ score: s.score, coins: s.coins, record }); setPhase('over');
+        setFinal(f => ({ score: s.score, coins: s.coins, record, seconds: s.time, id: f.id + 1 })); setPhase('over');
       } else if (s.phase !== 'over') finished = false;
       raf = requestAnimationFrame(frame);
     };
@@ -87,7 +88,7 @@ export function AbidjanRun() {
         <canvas ref={canvas} className="game-canvas" aria-label="Zone de jeu Abidjan Run" role="img" />
         {phase === 'ready' && <div className="game-overlay"><h2>Prêt à courir ?</h2><p>Espace, flèche haut ou toucher l’écran pour sauter et démarrer. Flèche bas pour se baisser.</p>{best > 0 && <p>Record : {best}</p>}<Button size="lg" onClick={doJump}><Play size={16} />Démarrer</Button></div>}
         {isPaused && <div className="game-overlay"><h2>Pause</h2><Button size="lg" onClick={togglePause}><Play size={16} />Reprendre</Button></div>}
-        {phase === 'over' && <div className="game-overlay"><h2>Partie terminée</h2><p className="game-final">Score : <strong>{final.score}</strong> · Pièces : {final.coins}</p>{final.record ? <p className="game-record">Nouveau record !</p> : <p>Record : {best}</p>}<div className="game-overlay-buttons"><Button size="lg" onClick={restart}><RotateCcw size={16} />Rejouer</Button><Button asChild size="lg" variant="outline"><Link to="/jeux">Retour au catalogue</Link></Button></div></div>}
+        {phase === 'over' && <div className="game-overlay"><h2>Partie terminée</h2><p className="game-final">Score : <strong>{final.score}</strong> · Pièces : {final.coins}</p>{final.record ? <p className="game-record">Nouveau record !</p> : <p>Record : {best}</p>}<ScoreSaver key={final.id} game="abidjan-run" score={final.score} durationS={final.seconds} /><div className="game-overlay-buttons"><Button size="lg" onClick={restart}><RotateCcw size={16} />Rejouer</Button><Button asChild size="lg" variant="outline"><Link to="/jeux">Retour au catalogue</Link></Button></div></div>}
       </div>
       <div className="game-touch" aria-label="Commandes tactiles">
         <button type="button" onPointerDown={(e) => { e.stopPropagation(); doJump(); }}><ArrowUp size={20} />Sauter</button>

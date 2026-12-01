@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Building2, Compass, Globe2, Zap } from 'lucide-react';
-import { games, type universes } from '@/data/games';
+import type { universes } from '@/data/games';
+import { useCatalog } from '@/lib/catalog';
 const icons = { building: Building2, compass: Compass, globe: Globe2, zap: Zap };
 export function UniverseCard({ universe }: { universe: typeof universes[number] }) {
+  const { games } = useCatalog();
   const Icon = icons[universe.icon];
   return <Link to="/univers/$universe" params={{ universe: universe.slug }} className={`universe-card universe-${universe.slug}`}>
     <img src={universe.image} alt="" loading="lazy" />
