@@ -1,0 +1,18 @@
+import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { ArrowLeft, Gamepad2 } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { Button } from '@/components/ui/button';
+import { getGame } from '@/data/games';
+import { AbidjanRun } from '@/games/abidjan-run/AbidjanRun';
+import { Baccalaureat } from '@/games/baccalaureat/Baccalaureat';
+
+// Registre des jeux réellement jouables : un jeu n'y figure que s'il est terminé.
+const playable: Record<string, ComponentType> = { 'abidjan-run': AbidjanRun, 'baccalaureat-des-langues': Baccalaureat };
+
+export const Route = createFileRoute('/jouer/$slug')({
+  loader: ({ params }) => { const game = getGame(params.slug); if (!game || !playable[params.slug]) throw notFound(); return { game }; },
+  head: ({ loaderData }) => ({ meta: [{ title: `Jouer à ${loaderData?.game.name ?? 'un jeu'} — YOUNIAF GAMES` }, { name: 'description', content: loaderData?.game.description ?? 'Jouez en ligne avec YOUNIAF GAMES.' }] }),
+  component: PlayPage,
+  notFoundComponent: () => <div className="page-container empty-state"><Gamepad2 size={36} /><h1>Ce jeu n’est pas encore jouable.</h1><p>Retrouvez les jeux disponibles dans la collection.</p><Button asChild><Link to="/jeux"><ArrowLeft />Retour à la collection</Link></Button></div>,
+});
+function PlayPage() { const { game } = Route.useLoaderData(); const Game = playable[game.slug]; return Game ? <Game /> : null; }

@@ -24,17 +24,28 @@ export type Game = {
 const definitions: Pick<Game, 'slug' | 'name' | 'description' | 'category' | 'status' | 'image'>[] = [
   { slug: 'africa-food-tycoon', name: 'Africa Food Tycoon', description: 'La gastronomie africaine rencontre l’esprit d’entreprise. Un univers de saveurs et d’ambition à découvrir.', category: 'simulation', status: 'En développement', image: food },
   { slug: 'ceo-boss-ou-catastrophe', name: 'CEO : Boss ou Catastrophe ?', description: 'L’ambition, les décisions et la vie d’entreprise au cœur d’une expérience de simulation.', category: 'simulation', status: 'Bientôt disponible', image: ceo },
-  { slug: 'baccalaureat-des-langues', name: 'Baccalauréat des langues', description: 'Célébrez la diversité des langues et la richesse des mots. Un voyage culturel qui éveille la curiosité.', category: 'world', status: 'En développement', image: languages },
+  { slug: 'baccalaureat-des-langues', name: 'Baccalauréat des langues', description: 'Célébrez la diversité des langues et la richesse des mots. Un voyage culturel qui éveille la curiosité.', category: 'world', status: 'Disponible', image: languages },
   { slug: 'president-mon-pays-mes-regles', name: 'Président : Mon pays, mes règles.', description: 'Une autre perspective sur le pouvoir, les responsabilités et l’avenir d’un pays.', category: 'simulation', status: 'Bientôt disponible', image: ceo },
   { slug: 'ma-cite-africaine', name: 'Ma cité africaine', description: 'Laissez-vous inspirer par les villes africaines et imaginez la cité de demain.', category: 'simulation', status: 'Bientôt disponible', image: city },
   { slug: 'tu-connais-lafrique', name: 'Tu connais l’Afrique ?', description: 'Un continent, mille découvertes. La culture et la géographie africaines ont tant à partager.', category: 'challenge', status: 'Bientôt disponible', image: africa },
   { slug: 'the-bible-labyrinth', name: 'The Bible Labyrinth', description: 'Un projet d’aventure et d’exploration inspiré de l’univers biblique.', category: 'adventure', status: 'Bientôt disponible', image: labyrinth },
-  { slug: 'abidjan-run', name: 'Abidjan Run', description: 'L’énergie d’Abidjan vous donne rendez-vous. Une aventure au rythme d’une ville qui ne s’arrête jamais.', category: 'adventure', status: 'En développement', image: runner },
+  { slug: 'abidjan-run', name: 'Abidjan Run', description: 'L’énergie d’Abidjan vous donne rendez-vous. Une aventure au rythme d’une ville qui ne s’arrête jamais.', category: 'adventure', status: 'Disponible', image: runner },
   { slug: 'business-battle', name: 'Business Battle', description: 'L’esprit entrepreneurial au cœur d’un nouveau projet de jeu stratégique.', category: 'simulation', status: 'Bientôt disponible', image: ceo },
   { slug: 'la-villa-des-secrets', name: 'La Villa des secrets', description: 'Un nouveau projet d’aventure, entre mystère et découverte.', category: 'adventure', status: 'Bientôt disponible', image: world },
 ];
+// Fiches détaillées des jeux réellement jouables (aucune règle n'est annoncée pour les autres).
+const playableDetails: Record<string, Pick<Game, 'difficulty' | 'duration' | 'players' | 'rules'>> = {
+  'baccalaureat-des-langues': {
+    difficulty: 'Moyenne', duration: '3 à 5 minutes', players: '1 joueur',
+    rules: 'Trois manches de 60 secondes. À chaque manche, une lettre est tirée au sort : trouvez un mot africain commençant par cette lettre pour chacune des cinq catégories (pays, ville, langue, plat ou boisson, animal). Chaque bonne réponse rapporte 10 points ; si les cinq catégories sont justes, chaque seconde restante vous rapporte 1 point de plus. La correction montre des exemples. Les réponses sont comparées à une liste : un mot juste mais absent de la liste peut ne pas être reconnu.',
+  },
+  'abidjan-run': {
+    difficulty: 'Progressive', duration: '1 à 3 minutes', players: '1 joueur',
+    rules: 'Traversez Abidjan en courant sans vous arrêter. Sautez (Espace, flèche haut ou toucher l’écran) par-dessus les nids-de-poule, les étals de marché et les gbakas. Baissez-vous (flèche bas ou bouton) pour passer sous les oiseaux. Ramassez les pièces pour gagner des points bonus : la vitesse augmente à chaque mètre. Une collision met fin à la partie ; votre meilleur score est conservé sur cet appareil.',
+  },
+};
 export const games: Game[] = [
-  ...definitions.map((game, index) => ({ ...game, id: index + 1, difficulty: null, duration: null, players: null, rules: null })),
+  ...definitions.map((game, index) => ({ ...game, id: index + 1, difficulty: null, duration: null, players: null, rules: null, ...playableDetails[game.slug] })),
   ...Array.from({ length: 30 }, (_, index): Game => ({ id: index + 11, slug: `a-definir-${index + 11}`, name: null, description: 'Un futur jeu de la collection. Son nom et son univers seront dévoilés prochainement.', category: null, status: 'Bientôt disponible', image: null, difficulty: null, duration: null, players: null, rules: null })),
 ];
 export const featuredGames = [games[0], games[7], games[2], games[1]].filter((game): game is Game => Boolean(game));

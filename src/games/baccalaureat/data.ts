@@ -1,0 +1,28 @@
+// Banques de réponses du Baccalauréat des langues. Les réponses sont comparées sans accents ni casse.
+export type Category = { id: string; label: string; hint: string; answers: string[] };
+
+export const categories: Category[] = [
+  {
+    id: 'pays', label: 'Pays d’Afrique', hint: 'Un pays du continent',
+    answers: ['Afrique du Sud', 'Algérie', 'Angola', 'Bénin', 'Botswana', 'Burkina Faso', 'Burundi', 'Cameroun', 'Cap-Vert', 'Centrafrique', 'République centrafricaine', 'Comores', 'Congo', 'RD Congo', 'Côte d’Ivoire', 'Djibouti', 'Égypte', 'Érythrée', 'Eswatini', 'Swaziland', 'Éthiopie', 'Gabon', 'Gambie', 'Ghana', 'Guinée', 'Guinée-Bissau', 'Guinée équatoriale', 'Kenya', 'Lesotho', 'Liberia', 'Libye', 'Madagascar', 'Malawi', 'Mali', 'Maroc', 'Maurice', 'Mauritanie', 'Mozambique', 'Namibie', 'Niger', 'Nigeria', 'Ouganda', 'Rwanda', 'Sao Tomé-et-Principe', 'Sénégal', 'Seychelles', 'Sierra Leone', 'Somalie', 'Soudan', 'Soudan du Sud', 'Tanzanie', 'Tchad', 'Togo', 'Tunisie', 'Zambie', 'Zimbabwe'],
+  },
+  {
+    id: 'ville', label: 'Ville africaine', hint: 'Une ville ou une capitale',
+    answers: ['Abidjan', 'Yamoussoukro', 'Bouaké', 'Daloa', 'San-Pédro', 'Korhogo', 'Man', 'Dakar', 'Thiès', 'Saint-Louis', 'Touba', 'Bamako', 'Tombouctou', 'Gao', 'Ségou', 'Mopti', 'Sikasso', 'Ouagadougou', 'Bobo-Dioulasso', 'Niamey', 'Zinder', 'Agadez', 'Lomé', 'Kara', 'Cotonou', 'Porto-Novo', 'Parakou', 'Abomey', 'Ouidah', 'Accra', 'Kumasi', 'Tamale', 'Takoradi', 'Lagos', 'Abuja', 'Kano', 'Ibadan', 'Port Harcourt', 'Enugu', 'Kaduna', 'Douala', 'Yaoundé', 'Garoua', 'Bafoussam', 'Libreville', 'Port-Gentil', 'Brazzaville', 'Pointe-Noire', 'Kinshasa', 'Lubumbashi', 'Goma', 'Kisangani', 'Bangui', 'N’Djamena', 'Luanda', 'Lusaka', 'Harare', 'Bulawayo', 'Maputo', 'Windhoek', 'Gaborone', 'Johannesburg', 'Le Cap', 'Pretoria', 'Durban', 'Nairobi', 'Mombasa', 'Kampala', 'Kigali', 'Bujumbura', 'Dodoma', 'Dar es Salaam', 'Zanzibar', 'Addis-Abeba', 'Asmara', 'Djibouti', 'Mogadiscio', 'Khartoum', 'Juba', 'Le Caire', 'Alexandrie', 'Louxor', 'Assouan', 'Tripoli', 'Benghazi', 'Tunis', 'Sfax', 'Alger', 'Oran', 'Constantine', 'Rabat', 'Casablanca', 'Marrakech', 'Fès', 'Tanger', 'Agadir', 'Nouakchott', 'Conakry', 'Freetown', 'Monrovia', 'Banjul', 'Bissau', 'Praia', 'Antananarivo', 'Moroni', 'Victoria', 'Port-Louis', 'Lilongwe', 'Blantyre', 'Maseru', 'Mbabane', 'Malabo', 'Bata'],
+  },
+  {
+    id: 'langue', label: 'Langue africaine', hint: 'Une langue parlée en Afrique',
+    answers: ['Wolof', 'Peul', 'Bambara', 'Dioula', 'Baoulé', 'Bété', 'Sénoufo', 'Agni', 'Yacouba', 'Dan', 'Malinké', 'Soninké', 'Haoussa', 'Yoruba', 'Igbo', 'Swahili', 'Amharique', 'Oromo', 'Tigrinya', 'Tigré', 'Somali', 'Afar', 'Zoulou', 'Xhosa', 'Sotho', 'Tswana', 'Shona', 'Ndébélé', 'Lingala', 'Kikongo', 'Tshiluba', 'Kinyarwanda', 'Kirundi', 'Luganda', 'Éwé', 'Fon', 'Mina', 'Twi', 'Fanti', 'Ga', 'Akan', 'Mooré', 'Gourmantché', 'Kabyè', 'Berbère', 'Amazigh', 'Tamazight', 'Kabyle', 'Tamasheq', 'Touareg', 'Arabe', 'Malgache', 'Afrikaans', 'Nama', 'Herero', 'Tsonga', 'Venda', 'Swati', 'Chichewa', 'Bemba', 'Tumbuka', 'Sango', 'Kanuri', 'Songhaï', 'Sérère', 'Diola', 'Mandingue', 'Fang', 'Bassa', 'Douala', 'Ewondo', 'Bamiléké', 'Nubien', 'Copte', 'Dinka', 'Nuer', 'Kikuyu', 'Luo', 'Maasai', 'Kamba', 'Lunda', 'Chokwe', 'Umbundu', 'Kimbundu', 'Lozi', 'Nyanja', 'Makonde', 'Comorien', 'Guéré', 'Gouro', 'Attié', 'Abbey', 'Lobi', 'Bissa', 'Zarma', 'Kotokoli', 'Wê', 'Mahou'],
+  },
+  {
+    id: 'plat', label: 'Plat ou boisson', hint: 'Une spécialité africaine',
+    answers: ['Attiéké', 'Alloco', 'Aloko', 'Kedjenou', 'Foutou', 'Foufou', 'Fufu', 'Garba', 'Placali', 'Sauce graine', 'Sauce arachide', 'Sauce gombo', 'Mafé', 'Thiéboudienne', 'Yassa', 'Domoda', 'Thiakry', 'Bissap', 'Gnamakoudji', 'Jollof', 'Egusi', 'Suya', 'Moi moi', 'Akara', 'Banku', 'Kenkey', 'Waakye', 'Kelewele', 'Ndolé', 'Poulet DG', 'Koki', 'Eru', 'Saka-saka', 'Liboke', 'Pondu', 'Moambe', 'Injera', 'Doro wat', 'Ugali', 'Nyama choma', 'Pilau', 'Chapati', 'Mandazi', 'Sukuma wiki', 'Bobotie', 'Biltong', 'Boerewors', 'Bunny chow', 'Couscous', 'Tajine', 'Harira', 'Pastilla', 'Brik', 'Chakchouka', 'Méchoui', 'Koshari', 'Ful medames', 'Molokhia', 'Tô', 'Riz gras', 'Dolo', 'Tchapalo', 'Bandji', 'Dêguê', 'Fonio', 'Cachupa', 'Matoke', 'Posho', 'Githeri', 'Irio', 'Kachumbari', 'Chikwangue', 'Kandia', 'Poisson braisé', 'Poulet braisé', 'Choukouya', 'Gingembre', 'Pain de singe', 'Mil', 'Tchiep', 'Soupe kandia', 'Beignet'],
+  },
+  {
+    id: 'animal', label: 'Animal d’Afrique', hint: 'Un animal du continent',
+    answers: ['Lion', 'Lionne', 'Éléphant', 'Girafe', 'Zèbre', 'Hippopotame', 'Rhinocéros', 'Guépard', 'Léopard', 'Hyène', 'Gazelle', 'Antilope', 'Buffle', 'Gnou', 'Impala', 'Okapi', 'Gorille', 'Chimpanzé', 'Bonobo', 'Mandrill', 'Babouin', 'Lémurien', 'Fennec', 'Autruche', 'Flamant rose', 'Crocodile', 'Varan', 'Caméléon', 'Mamba', 'Python', 'Suricate', 'Phacochère', 'Oryx', 'Dromadaire', 'Oryctérope', 'Pangolin', 'Lycaon', 'Serval', 'Caracal', 'Éland', 'Koudou', 'Springbok', 'Cobe', 'Bongo', 'Hippotrague', 'Céphalophe', 'Colobe', 'Cercopithèque', 'Galago', 'Aigle', 'Vautour', 'Marabout', 'Ibis', 'Calao', 'Touraco', 'Tisserin', 'Perroquet gris', 'Pélican', 'Grue couronnée', 'Héron', 'Scorpion', 'Termite', 'Mouche tsé-tsé', 'Criquet', 'Fourmi', 'Tortue', 'Gecko', 'Agame', 'Tilapia', 'Silure', 'Lamantin', 'Chacal', 'Mangouste', 'Genette', 'Daman', 'Aulacode', 'Ratel', 'Pintade', 'Zébu', 'Âne', 'Chèvre', 'Mouton', 'Cigogne', 'Rhinocéros blanc', 'Buffle du Cap', 'Chat sauvage', 'Cynocéphale', 'Gerbille', 'Porc-épic'],
+  },
+];
+
+export const normalize = (text: string) =>
+  text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g, '');

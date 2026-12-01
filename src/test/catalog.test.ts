@@ -10,8 +10,8 @@ describe('Collection YOUNIAF GAMES', () => {
   it('conserve les dix noms fournis', () => {
     expect(games.filter(game => game.name).map(game => game.name)).toEqual(['Africa Food Tycoon', 'CEO : Boss ou Catastrophe ?', 'Baccalauréat des langues', 'Président : Mon pays, mes règles.', 'Ma cité africaine', 'Tu connais l’Afrique ?', 'The Bible Labyrinth', 'Abidjan Run', 'Business Battle', 'La Villa des secrets']);
   });
-  it('ne présente aucun jeu comme jouable pendant la phase 1', () => { expect(games.filter(game => game.status === 'Disponible')).toEqual([]); });
-  it('prépare les trois jeux désignés pour la phase 2', () => { expect(games.filter(game => game.status === 'En développement').map(game => game.slug)).toEqual(['africa-food-tycoon', 'baccalaureat-des-langues', 'abidjan-run']); });
+  it('ne présente comme disponible que les jeux réellement jouables', () => { expect(games.filter(game => game.status === 'Disponible').map(game => game.slug)).toEqual(['baccalaureat-des-langues', 'abidjan-run']); });
+  it('prépare les trois jeux désignés pour la phase 2', () => { expect(games.filter(game => game.status === 'En développement').map(game => game.slug)).toEqual(['africa-food-tycoon']); });
   it('propose les quatre univers demandés', () => { expect(universes.map(u => u.name)).toEqual(['Simulation', 'Challenge', 'Adventure', 'World']); });
   it('recherche un nom sans tenir compte des accents ou de la casse', () => { expect(filterGames(games, {query:'BACCALAUREAT'}).map(game => game.slug)).toEqual(['baccalaureat-des-langues']); });
   it('combine recherche, univers et statut', () => { expect(filterGames(games, {query:'Africa Food', category:'simulation',status:'En développement'}).map(game => game.id)).toEqual([1]); expect(filterGames(games, {query:'Africa Food',category:'challenge'})).toEqual([]); });

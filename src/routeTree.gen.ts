@@ -15,6 +15,7 @@ import { Route as ClassementRouteImport } from './routes/classement'
 import { Route as JeuxRouteImport } from './routes/jeux'
 import { Route as JeuxIndexRouteImport } from './routes/jeux/index'
 import { Route as JeuxSlugRouteImport } from './routes/jeux/$slug'
+import { Route as JouerSlugRouteImport } from './routes/jouer.$slug'
 import { Route as UniversUniverseRouteImport } from './routes/univers/$universe'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const JeuxSlugRoute = JeuxSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => JeuxRoute,
 } as any)
+const JouerSlugRoute = JouerSlugRouteImport.update({
+  id: '/jouer/$slug',
+  path: '/jouer/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UniversUniverseRoute = UniversUniverseRouteImport.update({
   id: '/univers/$universe',
   path: '/univers/$universe',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/classement': typeof ClassementRoute
   '/jeux': typeof JeuxRouteWithChildren
   '/jeux/$slug': typeof JeuxSlugRoute
+  '/jouer/$slug': typeof JouerSlugRoute
   '/univers/$universe': typeof UniversUniverseRoute
   '/jeux/': typeof JeuxIndexRoute
 }
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/a-propos': typeof AProposRoute
   '/classement': typeof ClassementRoute
   '/jeux/$slug': typeof JeuxSlugRoute
+  '/jouer/$slug': typeof JouerSlugRoute
   '/univers/$universe': typeof UniversUniverseRoute
   '/jeux': typeof JeuxIndexRoute
 }
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/classement': typeof ClassementRoute
   '/jeux': typeof JeuxRouteWithChildren
   '/jeux/$slug': typeof JeuxSlugRoute
+  '/jouer/$slug': typeof JouerSlugRoute
   '/univers/$universe': typeof UniversUniverseRoute
   '/jeux/': typeof JeuxIndexRoute
 }
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/classement'
     | '/jeux'
     | '/jeux/$slug'
+    | '/jouer/$slug'
     | '/univers/$universe'
     | '/jeux/'
   fileRoutesByTo: FileRoutesByTo
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/classement'
     | '/jeux/$slug'
+    | '/jouer/$slug'
     | '/univers/$universe'
     | '/jeux'
   id:
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/classement'
     | '/jeux'
     | '/jeux/$slug'
+    | '/jouer/$slug'
     | '/univers/$universe'
     | '/jeux/'
   fileRoutesById: FileRoutesById
@@ -114,6 +126,7 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   ClassementRoute: typeof ClassementRoute
   JeuxRoute: typeof JeuxRouteWithChildren
+  JouerSlugRoute: typeof JouerSlugRoute
   UniversUniverseRoute: typeof UniversUniverseRoute
 }
 
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JeuxSlugRouteImport
       parentRoute: typeof JeuxRoute
     }
+    '/jouer/$slug': {
+      id: '/jouer/$slug'
+      path: '/jouer/$slug'
+      fullPath: '/jouer/$slug'
+      preLoaderRoute: typeof JouerSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/univers/$universe': {
       id: '/univers/$universe'
       path: '/univers/$universe'
@@ -188,6 +208,7 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   ClassementRoute: ClassementRoute,
   JeuxRoute: JeuxRouteWithChildren,
+  JouerSlugRoute: JouerSlugRoute,
   UniversUniverseRoute: UniversUniverseRoute,
 }
 export const routeTree = rootRouteImport

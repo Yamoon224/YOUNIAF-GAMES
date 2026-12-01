@@ -282,3 +282,47 @@
 }
 @media (max-width: 370px) { .hero h1 { font-size: 37px; }.page-container { width: calc(100% - 32px); }.hero-buttons { flex-direction: column; align-items: stretch; }.hero { min-height: 670px; }.section-heading h2 { font-size: 18px; }.game-card-body { padding-inline: 10px; }.game-card-footer > span:last-child { display: none; }.game-card h3 { font-size: 11px; }.status-badge { font-size: 6px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+/* Interface de jeu */
+.game-play { padding-block: 24px 56px; max-width: 980px; }
+.game-play-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.game-play-bar h1 { font-family: var(--font-display); font-size: 28px; text-transform: uppercase; letter-spacing: .02em; }
+.game-play-actions { display: flex; gap: 8px; }
+.game-stage { position: relative; aspect-ratio: 2 / 1; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: #1b1038; touch-action: manipulation; user-select: none; }
+.game-canvas { width: 100%; height: 100%; display: block; }
+.game-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; background: oklch(.128 .009 285 / .78); backdrop-filter: blur(3px); }
+.game-overlay h2 { font-family: var(--font-display); font-size: 36px; text-transform: uppercase; color: var(--gold); }
+.game-overlay p { max-width: 420px; font-size: 14px; color: var(--muted-foreground); }
+.game-final strong { color: var(--primary); font-size: 22px; }
+.game-record { color: var(--gold) !important; font-weight: 700; }
+.game-overlay-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.game-touch { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.game-touch button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--secondary); color: var(--foreground); font-weight: 700; touch-action: none; }
+.game-touch button:active { background: var(--primary); color: var(--primary-foreground); }
+.game-hint { margin-top: 12px; font-size: 12px; color: var(--muted-foreground); text-align: center; }
+@media (pointer: coarse), (max-width: 700px) { .game-touch { display: grid; } .game-overlay h2 { font-size: 26px; } .game-overlay p { font-size: 12px; } }
+@media (max-width: 700px) { .game-play { width: calc(100% - 24px); } .game-play-bar h1 { font-size: 20px; } }
+
+/* Baccalauréat des langues */
+.bac-panel { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.bac-center { align-items: center; text-align: center; }
+.bac-panel h2 { font-family: var(--font-display); font-size: 28px; text-transform: uppercase; color: var(--gold); }
+.bac-panel p { color: var(--muted-foreground); max-width: 560px; }
+.bac-status { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.bac-letter { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-family: var(--font-display); font-size: 40px; }
+.bac-time { font-size: 22px; font-variant-numeric: tabular-nums; }
+.bac-time-low { color: var(--destructive); }
+.bac-fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.bac-fields label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; }
+.bac-fields small { display: block; font-weight: 400; font-size: 11px; color: var(--muted-foreground); }
+.bac-fields input { height: 46px; padding-inline: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 16px; }
+.bac-fields input:focus { outline: 2px solid var(--primary); }
+.bac-bonus { font-size: 12px; }
+.bac-review { display: grid; gap: 8px; list-style: none; padding: 0; }
+.bac-review li { display: flex; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--secondary); }
+.bac-review li > svg { flex: none; margin-top: 3px; }
+.bac-review li.ok > svg { color: var(--success); }
+.bac-review li.ko > svg { color: var(--destructive); }
+.bac-review li div { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.bac-review small { color: var(--muted-foreground); font-size: 12px; }
+@media (max-width: 700px) { .bac-fields { grid-template-columns: 1fr; } .bac-panel { padding: 16px; } .bac-panel h2 { font-size: 22px; } }
