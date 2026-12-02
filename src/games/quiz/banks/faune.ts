@@ -1,0 +1,55 @@
+import type { RawQuestion } from '../engine';
+
+// Banque « Faune et flore d'Afrique ». d : 1 = facile, 2 = moyen, 3 = difficile.
+export const fauneBank: RawQuestion[] = [
+  // ---------- Faciles ----------
+  { d: 1, q: 'Quel est le plus grand animal terrestre ?', a: 'L’éléphant d’Afrique', w: ['La girafe', 'Le rhinocéros blanc', 'L’hippopotame'] },
+  { d: 1, q: 'Quel est le plus haut animal du monde ?', a: 'La girafe', w: ['L’éléphant', 'L’autruche', 'Le dromadaire'] },
+  { d: 1, q: 'Quel est le plus grand oiseau du monde ?', a: 'L’autruche', w: ['Le flamant rose', 'Le pélican', 'Le marabout'] },
+  { d: 1, q: 'Quel animal est le plus rapide sur terre ?', a: 'Le guépard', w: ['Le lion', 'Le zèbre', 'L’antilope'] },
+  { d: 1, q: 'Quel est le plus grand des primates ?', a: 'Le gorille', w: ['Le chimpanzé', 'Le babouin', 'Le mandrill'] },
+  { d: 1, q: 'Quel animal est connu pour ses rayures noires et blanches ?', a: 'Le zèbre', w: ['Le gnou', 'L’okapi', 'La hyène'] },
+  { d: 1, q: 'Quel reptile géant vit dans le Nil ?', a: 'Le crocodile du Nil', w: ['Le varan', 'Le mamba', 'Le python'] },
+  { d: 1, q: 'Quel arbre africain au tronc très épais est parfois surnommé « arbre à l’envers » ?', a: 'Le baobab', w: ['Le palmier', 'L’acacia', 'Le manguier'] },
+  { d: 1, q: 'Quel animal vit surtout dans les rivières et passe la journée dans l’eau ?', a: 'L’hippopotame', w: ['Le buffle', 'Le gnou', 'Le zèbre'] },
+  { d: 1, q: 'Sur quelle île vivent les lémuriens à l’état sauvage ?', a: 'Madagascar', w: ['Zanzibar', 'Maurice', 'Sao Tomé'] },
+  { d: 1, q: 'Quel oiseau rose se tient souvent sur une patte dans les lacs africains ?', a: 'Le flamant rose', w: ['Le pélican', 'Le héron', 'Le marabout'] },
+  { d: 1, q: 'Quel animal est surnommé le « vaisseau du désert » ?', a: 'Le dromadaire', w: ['L’autruche', 'Le zèbre', 'Le fennec'] },
+  { d: 1, q: 'Quel félin africain, le seul à vivre en groupe, se reconnaît à la crinière du mâle ?', a: 'Le lion', w: ['Le léopard', 'Le guépard', 'Le serval'] },
+
+  // ---------- Moyennes ----------
+  { d: 2, q: 'Quels animaux forment les « Big Five » des safaris ?', a: 'Lion, léopard, éléphant, rhinocéros, buffle', w: ['Lion, girafe, zèbre, hippopotame, guépard', 'Éléphant, gorille, crocodile, hyène, autruche', 'Lion, gnou, antilope, léopard, phacochère'] },
+  { d: 2, q: 'Quel animal d’Afrique centrale, parent de la girafe, a des rayures sur les pattes ?', a: 'L’okapi', w: ['Le zèbre', 'Le bongo', 'Le koudou'] },
+  { d: 2, q: 'Quel petit mammifère est couvert d’écailles et se roule en boule ?', a: 'Le pangolin', w: ['Le hérisson', 'L’oryctérope', 'Le daman'] },
+  { d: 2, q: 'Dans quel pays vit surtout le bonobo ?', a: 'La RD Congo', w: ['Le Kenya', 'Le Cameroun', 'Le Nigeria'] },
+  { d: 2, q: 'Dans quelles montagnes d’Afrique centrale vit le gorille de montagne ?', a: 'Les monts Virunga', w: ['L’Atlas', 'Le Drakensberg', 'Le Hoggar'] },
+  { d: 2, q: 'Quelle différence permet de distinguer le guépard du léopard ?', a: 'Les lignes noires sur le visage du guépard', w: ['Sa crinière', 'Sa queue touffue', 'Ses cornes'] },
+  { d: 2, q: 'Quel serpent d’Afrique, très venimeux, peut dépasser 3 mètres et se déplacer très vite ?', a: 'Le mamba noir', w: ['Le python royal', 'La couleuvre verte', 'L’anaconda'] },
+  { d: 2, q: 'Quel arbre donne le beurre utilisé en cuisine et en cosmétique en Afrique de l’Ouest ?', a: 'Le karité', w: ['Le cacaoyer', 'Le fromager', 'Le baobab'] },
+  { d: 2, q: 'D’où est originaire le caféier arabica ?', a: 'D’Éthiopie', w: ['Du Kenya', 'Du Brésil', 'De la Côte d’Ivoire'] },
+  { d: 2, q: 'Quel est l’arbre le plus cultivé en Côte d’Ivoire pour la fabrication du chocolat ?', a: 'Le cacaoyer', w: ['Le caféier', 'Le karité', 'Le palmier à huile'] },
+  { d: 2, q: 'Quelle plante des rives du Nil servait à fabriquer un « papier » dans l’Égypte antique ?', a: 'Le papyrus', w: ['Le lotus', 'Le palmier-dattier', 'Le roseau géant'] },
+  { d: 2, q: 'Comment reconnaît-on le rhinocéros noir du rhinocéros blanc ?', a: 'Sa lèvre supérieure pointue et préhensile', w: ['Sa couleur de peau', 'Sa taille uniquement', 'Le nombre de ses cornes'] },
+  { d: 2, q: 'De quoi est faite la corne du rhinocéros ?', a: 'De kératine, comme les ongles', w: ['D’os', 'D’ivoire', 'De calcaire'] },
+  { d: 2, q: 'Quel animal est connu pour migrer en masse entre la Tanzanie et le Kenya ?', a: 'Le gnou', w: ['L’éléphant', 'La girafe', 'Le rhinocéros'] },
+  { d: 2, q: 'Quel oiseau de proie d’Afrique chasse les serpents à coups de pattes ?', a: 'Le serpentaire', w: ['Le vautour', 'Le faucon', 'Le calao'] },
+  { d: 2, q: 'Combien de vertèbres cervicales une girafe possède-t-elle ?', a: 'Sept, comme un humain', w: ['Quatorze', 'Trois', 'Vingt'] },
+  { d: 2, q: 'Quel petit renard du Sahara se reconnaît à ses très grandes oreilles ?', a: 'Le fennec', w: ['Le chacal', 'Le caracal', 'Le renard roux'] },
+  { d: 2, q: 'Quel grand oiseau à bec en forme de poche est commun près des lacs et des fleuves ?', a: 'Le pélican', w: ['Le calao', 'Le marabout', 'Le héron'] },
+
+  // ---------- Difficiles ----------
+  { d: 3, q: 'Quel est le plus grand carnivore de Madagascar ?', a: 'Le fossa', w: ['Le lion', 'Le caracal', 'Le chacal'] },
+  { d: 3, q: 'Quel petit lémurien nocturne de Madagascar a un long doigt pour déloger les larves ?', a: 'L’aye-aye', w: ['Le maki catta', 'Le sifaka', 'Le microcèbe'] },
+  { d: 3, q: 'Quel est le plus proche cousin vivant de l’éléphant parmi ces animaux ?', a: 'Le daman', w: ['Le rhinocéros', 'L’hippopotame', 'Le phacochère'] },
+  { d: 3, q: 'Quel animal est surnommé le « cochon de terre » ?', a: 'L’oryctérope', w: ['Le phacochère', 'Le pangolin', 'Le potamochère'] },
+  { d: 3, q: 'Quelle mouche transmet la maladie du sommeil ?', a: 'La mouche tsé-tsé', w: ['La mouche domestique', 'Le taon', 'La mouche du vinaigre'] },
+  { d: 3, q: 'Quel chien sauvage d’Afrique est aussi appelé « chien peint » ?', a: 'Le lycaon', w: ['Le chacal', 'Le dhole', 'Le dingo'] },
+  { d: 3, q: 'Quelle plante du désert du Namib peut vivre plus de mille ans avec seulement deux feuilles ?', a: 'La Welwitschia', w: ['L’aloès', 'Le cactus', 'Le baobab'] },
+  { d: 3, q: 'Quelle île de l’océan Indien était le seul habitat du dodo, aujourd’hui disparu ?', a: 'Maurice', w: ['Madagascar', 'Zanzibar', 'Les Seychelles'] },
+  { d: 3, q: 'Quelle île abrite la tortue géante d’Aldabra ?', a: 'Les Seychelles', w: ['Maurice', 'Les Comores', 'Le Cap-Vert'] },
+  { d: 3, q: 'Combien d’espèces de baobabs existent-elles à Madagascar ?', a: 'Six', w: ['Une', 'Deux', 'Dix'] },
+  { d: 3, q: 'Quel poisson « fossile », longtemps cru disparu, a été retrouvé près des Comores ?', a: 'Le cœlacanthe', w: ['Le requin-baleine', 'Le tilapia', 'La carpe géante'] },
+  { d: 3, q: 'Quelle antilope du Sahara, très menacée, a de grandes cornes spiralées ?', a: 'L’addax', w: ['Le koudou', 'L’impala', 'Le gnou'] },
+  { d: 3, q: 'Quel mammifère marin d’Afrique de l’Ouest vit dans les fleuves et les lagunes et mange des plantes ?', a: 'Le lamantin', w: ['Le dauphin', 'Le phoque moine', 'Le dugong'] },
+  { d: 3, q: 'Quel insecte africain construit des « cathédrales » de terre pouvant dépasser 5 mètres ?', a: 'Le termite', w: ['La fourmi rouge', 'L’abeille', 'Le criquet'] },
+];

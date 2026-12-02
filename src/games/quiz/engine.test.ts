@@ -1,9 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_SCORE, PROFILE, buildQuiz, points, validateBank } from './engine';
 import { afriqueBank } from './banks/afrique';
+import { businessBank } from './banks/business';
+import { capitalesBank } from './banks/capitales';
+import { fauneBank } from './banks/faune';
+import { geographieBank } from './banks/geographie';
+import { platsBank } from './banks/plats';
+import { mixteBank } from './banks/mixte';
+import { personnalitesBank } from './banks/personnalites';
+import { inventeursBank } from './banks/inventeurs';
+import { histoireBank } from './banks/histoire';
+import { musiqueBank } from './banks/musique';
+import { sportBank } from './banks/sport';
+import { cinemaBank } from './banks/cinema';
+import { drapeauxBank } from './banks/drapeaux';
+import { bonjourBank } from './banks/bonjour';
+import { proverbesBank } from './banks/proverbes';
+
+const banks = { 'Tu connais l’Afrique': afriqueBank, 'Business Battle': businessBank, 'Capitales': capitalesBank, 'Faune et flore': fauneBank, 'Géographie': geographieBank, 'Plats': platsBank, 'Le grand quiz mixte': mixteBank, 'Qui est-ce ? Personnalités africaines': personnalitesBank, 'Inventeurs et innovateurs africains': inventeursBank, 'Histoire de l’Afrique': histoireBank, 'Musiques et danses d’Afrique': musiqueBank, 'Sport africain': sportBank, 'Cinéma et littérature d’Afrique': cinemaBank, 'Drapeaux d’Afrique': drapeauxBank, 'Dis bonjour !': bonjourBank, 'Proverbes et expressions': proverbesBank };
 
 describe('Moteur de quiz', () => {
-  it('la banque « Tu connais l’Afrique ? » est valide', () => { expect(validateBank(afriqueBank)).toEqual([]); });
+  it('toutes les banques de questions sont valides', () => { for (const [name, bank] of Object.entries(banks)) expect({ name, problems: validateBank(bank) }).toEqual({ name, problems: [] }); });
   it('construit 10 questions distinctes selon le profil de difficulté', () => {
     const quiz = buildQuiz(afriqueBank);
     expect(quiz).toHaveLength(10); expect(new Set(quiz.map(q => q.q)).size).toBe(10);

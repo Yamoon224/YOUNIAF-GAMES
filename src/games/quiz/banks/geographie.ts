@@ -1,0 +1,55 @@
+import type { RawQuestion } from '../engine';
+
+// Banque « Fleuves, lacs et montagnes » (géographie physique de l'Afrique). d : 1 = facile, 2 = moyen, 3 = difficile.
+export const geographieBank: RawQuestion[] = [
+  // ---------- Faciles ----------
+  { d: 1, q: 'Quel est le plus long fleuve d’Afrique ?', a: 'Le Nil', w: ['Le Congo', 'Le Niger', 'Le Zambèze'] },
+  { d: 1, q: 'Quelle est la plus haute montagne d’Afrique ?', a: 'Le Kilimandjaro', w: ['Le mont Kenya', 'Le mont Cameroun', 'Le Toubkal'] },
+  { d: 1, q: 'Quel est le plus grand désert chaud du monde ?', a: 'Le Sahara', w: ['Le Kalahari', 'Le Namib', 'Le Danakil'] },
+  { d: 1, q: 'Quel est le plus grand lac d’Afrique par sa superficie ?', a: 'Le lac Victoria', w: ['Le lac Tanganyika', 'Le lac Malawi', 'Le lac Tchad'] },
+  { d: 1, q: 'Quelle mer sépare l’Afrique de l’Asie, entre l’Égypte et l’Arabie ?', a: 'La mer Rouge', w: ['La mer Noire', 'La mer Baltique', 'La mer Caspienne'] },
+  { d: 1, q: 'Quel océan borde l’Afrique à l’ouest ?', a: 'L’océan Atlantique', w: ['L’océan Indien', 'L’océan Pacifique', 'L’océan Arctique'] },
+  { d: 1, q: 'Quelle chaîne de montagnes traverse le nord-ouest de l’Afrique, notamment le Maroc ?', a: 'L’Atlas', w: ['Les Alpes', 'Les Andes', 'L’Himalaya'] },
+  { d: 1, q: 'Quel fleuve est le deuxième plus long d’Afrique ?', a: 'Le Congo', w: ['Le Niger', 'Le Zambèze', 'Le Sénégal'] },
+  { d: 1, q: 'Les célèbres chutes Victoria se trouvent sur quel fleuve ?', a: 'Le Zambèze', w: ['Le Nil', 'Le Congo', 'Le Niger'] },
+  { d: 1, q: 'Quel golfe borde la côte d’Afrique de l’Ouest, de la Côte d’Ivoire au Gabon ?', a: 'Le golfe de Guinée', w: ['Le golfe d’Aden', 'Le golfe de Gabès', 'Le golfe Persique'] },
+  { d: 1, q: 'Quel pays occupe en grande partie le désert du Kalahari ?', a: 'Le Botswana', w: ['Le Mali', 'Le Kenya', 'Le Nigeria'] },
+  { d: 1, q: 'Dans quel pays se trouve le cap de Bonne-Espérance ?', a: 'L’Afrique du Sud', w: ['Le Maroc', 'Le Sénégal', 'L’Angola'] },
+  { d: 1, q: 'Quelle bande de savane semi-aride borde le sud du Sahara ?', a: 'Le Sahel', w: ['Le Serengeti', 'Le Kalahari', 'Le Fynbos'] },
+
+  // ---------- Moyennes ----------
+  { d: 2, q: 'Quel fleuve a donné son nom à un petit pays d’Afrique de l’Ouest presque entièrement enclavé dans le Sénégal ?', a: 'La Gambie', w: ['La Volta', 'Le Niger', 'Le Saloum'] },
+  { d: 2, q: 'Quel fleuve forme une partie de la frontière entre l’Afrique du Sud et la Namibie ?', a: 'L’Orange', w: ['Le Limpopo', 'Le Zambèze', 'Le Nil'] },
+  { d: 2, q: 'Quel lac africain est le plus profond ?', a: 'Le lac Tanganyika', w: ['Le lac Victoria', 'Le lac Tchad', 'Le lac Turkana'] },
+  { d: 2, q: 'Le lac Malawi est partagé entre le Malawi, la Tanzanie et…', a: 'Le Mozambique', w: ['Le Kenya', 'L’Ouganda', 'La Zambie'] },
+  { d: 2, q: 'Comment appelle-t-on la grande fracture géologique qui traverse l’Afrique de l’Est ?', a: 'La vallée du Rift', w: ['Le canyon du Nil', 'La fosse des Mascareignes', 'Le bassin du Congo'] },
+  { d: 2, q: 'Quelle chaîne de montagnes s’étend en Afrique du Sud et au Lesotho ?', a: 'Le Drakensberg', w: ['L’Atlas', 'Le Ruwenzori', 'Le Tibesti'] },
+  { d: 2, q: 'Quel volcan actif domine la côte du Cameroun ?', a: 'Le mont Cameroun', w: ['Le Kilimandjaro', 'Le Nyiragongo', 'Le mont Kenya'] },
+  { d: 2, q: 'Quel est le plus grand lac artificiel d’Afrique par sa superficie, situé au Ghana ?', a: 'Le lac Volta', w: ['Le lac Nasser', 'Le lac Kariba', 'Le lac Tchad'] },
+  { d: 2, q: 'Quel lac d’Afrique de l’Ouest est célèbre pour sa couleur rose ?', a: 'Le lac Rose (Retba)', w: ['Le lac Volta', 'Le lac Bosumtwi', 'Le lac Togo'] },
+  { d: 2, q: 'Le lac Tchad est bordé par le Tchad, le Cameroun, le Niger et…', a: 'Le Nigeria', w: ['Le Mali', 'Le Soudan', 'La Libye'] },
+  { d: 2, q: 'Comment surnomme-t-on les monts Ruwenzori, entre l’Ouganda et la RD Congo ?', a: 'Les montagnes de la Lune', w: ['Les montagnes du Soleil', 'Les monts bleus', 'Les montagnes sacrées'] },
+  { d: 2, q: 'Quel détroit sépare Madagascar de l’Afrique continentale ?', a: 'Le canal du Mozambique', w: ['Le détroit de Gibraltar', 'Le canal de Suez', 'Le détroit de Bab-el-Mandeb'] },
+  { d: 2, q: 'Le fleuve Niger traverse notamment la Guinée, le Mali, le Niger, le Bénin et…', a: 'Le Nigeria', w: ['Le Ghana', 'Le Togo', 'La Côte d’Ivoire'] },
+  { d: 2, q: 'Quelle falaise du Mali, classée par l’UNESCO, abrite des villages dogons ?', a: 'La falaise de Bandiagara', w: ['La falaise de Tabora', 'Le mont Mandara', 'La falaise du Fouta'] },
+  { d: 2, q: 'Quel pays est traversé par l’équateur ?', a: 'Le Gabon', w: ['Le Ghana', 'Le Sénégal', 'La Tunisie'] },
+  { d: 2, q: 'Quel immense bassin forestier d’Afrique centrale porte le nom d’un fleuve ?', a: 'Le bassin du Congo', w: ['Le bassin du Nil', 'Le bassin de la Volta', 'Le bassin du Limpopo'] },
+  { d: 2, q: 'Quel désert couvre le sud-ouest de l’Afrique, le long de l’Atlantique, en Namibie ?', a: 'Le Namib', w: ['Le Sahara', 'Le Ténéré', 'Le Danakil'] },
+  { d: 2, q: 'Quelle est la deuxième plus haute montagne d’Afrique ?', a: 'Le mont Kenya', w: ['Le Toubkal', 'Le Ras Dashen', 'Le mont Cameroun'] },
+
+  // ---------- Difficiles ----------
+  { d: 3, q: 'Quelle est l’altitude du Kilimandjaro, le sommet d’Afrique ?', a: 'Environ 5 900 m', w: ['Environ 4 500 m', 'Environ 6 800 m', 'Environ 3 700 m'] },
+  { d: 3, q: 'Quel est le point le plus au sud du continent africain ?', a: 'Le cap des Aiguilles', w: ['Le cap de Bonne-Espérance', 'Le cap Vert', 'Le cap Bon'], e: 'Le cap de Bonne-Espérance est célèbre, mais le point le plus au sud est le cap des Aiguilles (Agulhas).' },
+  { d: 3, q: 'Quel est le point le plus à l’ouest de l’Afrique continentale ?', a: 'La pointe des Almadies (Sénégal)', w: ['Le cap Blanc', 'Le cap Vert', 'Le cap Spartel'] },
+  { d: 3, q: 'Combien de fois le fleuve Congo traverse-t-il l’équateur ?', a: 'Deux fois', w: ['Une fois', 'Jamais', 'Trois fois'] },
+  { d: 3, q: 'Quel grand barrage a créé le lac Nasser, en Égypte ?', a: 'Le haut barrage d’Assouan', w: ['Le barrage d’Akosombo', 'Le barrage de Kariba', 'Le barrage de Cahora Bassa'] },
+  { d: 3, q: 'Quel lac d’Afrique centrale, partagé entre le Rwanda et la RD Congo, contient du gaz méthane dissous ?', a: 'Le lac Kivu', w: ['Le lac Mweru', 'Le lac Turkana', 'Le lac Albert'] },
+  { d: 3, q: 'Quel est le plus long lac d’eau douce du monde ?', a: 'Le lac Tanganyika', w: ['Le lac Victoria', 'Le lac Malawi', 'Le lac Turkana'] },
+  { d: 3, q: 'Dans quel cratère volcanique tanzanien vit une faune très riche, classé à l’UNESCO ?', a: 'Le Ngorongoro', w: ['Le Nyiragongo', 'L’Ol Doinyo Lengai', 'Le Meru'] },
+  { d: 3, q: 'Quel est le plus haut sommet d’Éthiopie ?', a: 'Le Ras Dashen', w: ['Le Kilimandjaro', 'Le mont Stanley', 'Le Toubkal'] },
+  { d: 3, q: 'Quelle zone désertique de l’Éthiopie est l’un des endroits les plus chauds de la planète ?', a: 'La dépression du Danakil', w: ['Le Tassili', 'Le Kalahari', 'Le Karoo'] },
+  { d: 3, q: 'Quel lac, entre le Kenya et l’Éthiopie, est surnommé « la mer de jade » ?', a: 'Le lac Turkana', w: ['Le lac Victoria', 'Le lac Albert', 'Le lac Malawi'] },
+  { d: 3, q: 'Quel est le point le plus au nord du continent africain ?', a: 'Ras ben Sakka (Tunisie)', w: ['Le cap Spartel', 'La pointe Blanche', 'Le cap Bon'] },
+  { d: 3, q: 'Quel tropique traverse la Namibie, le Botswana et le sud de Madagascar ?', a: 'Le tropique du Capricorne', w: ['Le tropique du Cancer', 'L’équateur', 'Le cercle polaire'] },
+  { d: 3, q: 'Quelle presqu’île de Dakar a donné son nom à l’archipel africain voisin, dans l’Atlantique ?', a: 'Le Cap-Vert', w: ['Les Almadies', 'Gorée', 'Saly'] },
+];

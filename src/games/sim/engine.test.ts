@@ -4,8 +4,20 @@ import { ceoConfig } from '../ceo/config';
 import { ceoScenarios } from '../ceo/scenarios';
 import { presidentConfig } from '../president/config';
 import { presidentScenarios } from '../president/scenarios';
+import { maireConfig } from '../maire/config';
+import { maireScenarios } from '../maire/scenarios';
+import { fermeConfig } from '../ferme/config';
+import { fermeScenarios } from '../ferme/scenarios';
+import { startupConfig } from '../startup/config';
+import { startupScenarios } from '../startup/scenarios';
+import { labelConfig } from '../label/config';
+import { labelScenarios } from '../label/scenarios';
+import { educationConfig } from '../education/config';
+import { educationScenarios } from '../education/scenarios';
+import { selectionneurConfig } from '../selectionneur/config';
+import { selectionneurScenarios } from '../selectionneur/scenarios';
 
-const games = [{ name: 'CEO', cfg: ceoConfig, bank: ceoScenarios }, { name: 'Président', cfg: presidentConfig, bank: presidentScenarios }];
+const games = [{ name: 'CEO', cfg: ceoConfig, bank: ceoScenarios }, { name: 'Président', cfg: presidentConfig, bank: presidentScenarios }, { name: 'Maire de mon village', cfg: maireConfig, bank: maireScenarios }, { name: 'Mon exploitation agricole', cfg: fermeConfig, bank: fermeScenarios }, { name: 'Ma startup africaine', cfg: startupConfig, bank: startupScenarios }, { name: 'Mon label musical', cfg: labelConfig, bank: labelScenarios }, { name: 'Ministre de l’Éducation', cfg: educationConfig, bank: educationScenarios }, { name: 'Sélectionneur national', cfg: selectionneurConfig, bank: selectionneurScenarios }];
 const fixed = (v: number) => () => v;
 
 describe.each(games)('Simulation par décisions : $name', ({ cfg, bank }) => {

@@ -5,14 +5,20 @@ import { Button } from '@/components/ui/button';
 import { playableSlugs } from '@/data/games';
 import { findGame, loadCatalog } from '@/lib/catalog';
 import { AbidjanRun } from '@/games/abidjan-run/AbidjanRun';
-import { BusinessBattle, TuConnaisLAfrique } from '@/games/quiz/configs';
+import { DrapeauxDAfrique, DisBonjour, ProverbesEtExpressions, BusinessBattle, GrandQuizMixte, InventeursAfricains, QuiEstCePersonnalites, CapitalesDAfrique, CinemaEtLitterature, FauneEtFlore, FleuvesLacsEtMontagnes, HistoireDeLAfrique, LesPlatsDuContinent, MusiquesEtDanses, SportAfricain, TuConnaisLAfrique } from '@/games/quiz/configs';
+import { VillaGame } from '@/games/villa/VillaGame';
+import { GbakaExpress, MotoTaxiRush } from '@/games/lanes/configs';
+import { AnagrammesDAfrique, CalculMentalEclair, MemoireDesCultures, MotsMelesDAfrique, PenduAfricain } from '@/games/mots/configs';
+import { LeSecretDeTombouctou, SurLesTracesDeSoundiata } from '@/games/story/configs';
+import { LabyrinthGame } from '@/games/labyrinth/LabyrinthGame';
 import { CityGame } from '@/games/city/CityGame';
-import { CeoBossOuCatastrophe, PresidentMonPays } from '@/games/sim/configs';
+import { CeoBossOuCatastrophe, MaStartupAfricaine, MaireDeMonVillage, MonExploitationAgricole, MinistreDeLEducation, MonLabelMusical, PresidentMonPays, SelectionneurNational } from '@/games/sim/configs';
+import { AttrapeMangues } from '@/games/catch/configs';
 import { FoodTycoon } from '@/games/food-tycoon/FoodTycoon';
 import { Baccalaureat } from '@/games/baccalaureat/Baccalaureat';
 
 // Registre des jeux réellement jouables : un jeu n'y figure que s'il est terminé.
-const playable: Record<string, ComponentType> = { 'abidjan-run': AbidjanRun, 'baccalaureat-des-langues': Baccalaureat, 'africa-food-tycoon': FoodTycoon, 'tu-connais-lafrique': TuConnaisLAfrique, 'business-battle': BusinessBattle, 'ceo-boss-ou-catastrophe': CeoBossOuCatastrophe, 'president-mon-pays-mes-regles': PresidentMonPays, 'ma-cite-africaine': CityGame };
+const playable: Record<string, ComponentType> = { 'abidjan-run': AbidjanRun, 'baccalaureat-des-langues': Baccalaureat, 'africa-food-tycoon': FoodTycoon, 'tu-connais-lafrique': TuConnaisLAfrique, 'business-battle': BusinessBattle, 'ceo-boss-ou-catastrophe': CeoBossOuCatastrophe, 'president-mon-pays-mes-regles': PresidentMonPays, 'ma-cite-africaine': CityGame, 'sur-les-traces-de-soundiata': SurLesTracesDeSoundiata, 'le-secret-de-tombouctou': LeSecretDeTombouctou, 'grand-quiz-mixte': GrandQuizMixte, 'qui-est-ce-personnalites': QuiEstCePersonnalites, 'inventeurs-africains': InventeursAfricains, 'mots-meles-dafrique': MotsMelesDAfrique, 'attrape-mangues': AttrapeMangues, 'ministre-de-leducation': MinistreDeLEducation, 'selectionneur-national': SelectionneurNational, 'moto-taxi-rush': MotoTaxiRush, 'gbaka-express': GbakaExpress, 'pendu-africain': PenduAfricain, 'anagrammes-dafrique': AnagrammesDAfrique, 'calcul-mental-eclair': CalculMentalEclair, 'memoire-des-cultures': MemoireDesCultures, 'maire-de-mon-village': MaireDeMonVillage, 'mon-exploitation-agricole': MonExploitationAgricole, 'ma-startup-africaine': MaStartupAfricaine, 'mon-label-musical': MonLabelMusical, 'the-bible-labyrinth': LabyrinthGame, 'la-villa-des-secrets': VillaGame, 'capitales-dafrique': CapitalesDAfrique, 'fleuves-lacs-et-montagnes': FleuvesLacsEtMontagnes, 'faune-et-flore': FauneEtFlore, 'les-plats-du-continent': LesPlatsDuContinent, 'histoire-de-lafrique': HistoireDeLAfrique, 'musiques-et-danses': MusiquesEtDanses, 'sport-africain': SportAfricain, 'cinema-et-litterature': CinemaEtLitterature, 'drapeaux-dafrique': DrapeauxDAfrique, 'dis-bonjour': DisBonjour, 'proverbes-et-expressions': ProverbesEtExpressions };
 
 export const Route = createFileRoute('/jouer/$slug')({
   loader: async ({ params }) => { const game = findGame(await loadCatalog(), params.slug); if (!game || !playable[params.slug] || !playableSlugs.includes(params.slug)) throw notFound(); return { game }; },

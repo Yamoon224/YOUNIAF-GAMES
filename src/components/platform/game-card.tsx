@@ -14,7 +14,7 @@ export function GameCard({ game }: { game: Game }) {
   return (
     <Link to="/jeux/$slug" params={{ slug: game.slug }} className="game-card group" aria-label={`Découvrir ${game.name}`}>
       <div className="game-cover">
-        {game.image && <img src={game.image} alt={`Illustration de ${game.name}`} loading="lazy" />}
+        {(game.image ?? universe?.image) && <img src={game.image ?? universe?.image} alt={`Illustration de ${game.name}`} loading="lazy" />}
         <span className={`status-badge ${game.status === 'En développement' ? 'status-development' : ''}`}><span />{game.status}</span>
         <span className="cover-arrow"><ArrowUpRight size={20} /></span>
       </div>

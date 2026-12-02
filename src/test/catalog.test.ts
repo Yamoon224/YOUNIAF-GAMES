@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { filterGames, games, getGame, universes } from '@/data/games';
+import { filterGames, games, getGame, playableSlugs, universes } from '@/data/games';
 describe('Collection YOUNIAF GAMES', () => {
   it('contient exactement 40 emplacements', () => { expect(games).toHaveLength(40); });
-  it('réserve 30 emplacements sans inventer de nom ni de règles', () => {
-    const reserved = games.filter(game => game.name === null);
-    expect(reserved).toHaveLength(30);
-    expect(reserved.every(game => game.rules === null && game.category === null && game.image === null)).toBe(true);
+  it('nomme les 30 autres jeux et n’annonce de règles que pour ceux qui sont livrés', () => {
+    const others = games.slice(10);
+    expect(others).toHaveLength(30);
+    expect(others.every(game => game.name && game.category && game.description)).toBe(true);
+    expect(games.filter(game => game.status !== 'Disponible').every(game => game.rules === null)).toBe(true);
+    expect(new Set(games.map(game => game.slug)).size).toBe(40);
   });
   it('conserve les dix noms fournis', () => {
-    expect(games.filter(game => game.name).map(game => game.name)).toEqual(['Africa Food Tycoon', 'CEO : Boss ou Catastrophe ?', 'Baccalauréat des langues', 'Président : Mon pays, mes règles.', 'Ma cité africaine', 'Tu connais l’Afrique ?', 'The Bible Labyrinth', 'Abidjan Run', 'Business Battle', 'La Villa des secrets']);
+    expect(games.slice(0, 10).map(game => game.name)).toEqual(['Africa Food Tycoon', 'CEO : Boss ou Catastrophe ?', 'Baccalauréat des langues', 'Président : Mon pays, mes règles.', 'Ma cité africaine', 'Tu connais l’Afrique ?', 'The Bible Labyrinth', 'Abidjan Run', 'Business Battle', 'La Villa des secrets']);
   });
-  it('ne présente comme disponible que les jeux réellement jouables', () => { expect(games.filter(game => game.status === 'Disponible').map(game => game.slug)).toEqual(['africa-food-tycoon', 'ceo-boss-ou-catastrophe', 'baccalaureat-des-langues', 'president-mon-pays-mes-regles', 'ma-cite-africaine', 'tu-connais-lafrique', 'abidjan-run', 'business-battle']); });
+  it('ne présente comme disponible que les jeux réellement jouables', () => { expect(games.filter(game => game.status === 'Disponible').map(game => game.slug).sort()).toEqual([...playableSlugs].sort()); });
   it('livre les trois jeux de la phase 2 comme jouables', () => { expect(games.filter(game => game.status === 'En développement')).toEqual([]); });
   it('propose les quatre univers demandés', () => { expect(universes.map(u => u.name)).toEqual(['Simulation', 'Challenge', 'Adventure', 'World']); });
   it('recherche un nom sans tenir compte des accents ou de la casse', () => { expect(filterGames(games, {query:'BACCALAUREAT'}).map(game => game.slug)).toEqual(['baccalaureat-des-langues']); });

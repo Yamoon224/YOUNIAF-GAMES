@@ -1,0 +1,60 @@
+import type { RawQuestion } from '../engine';
+
+// Banque « Capitales d'Afrique ». d : 1 = facile, 2 = moyen, 3 = difficile.
+// Cas ambigus volontairement évités ou expliqués (Bénin, Burundi, Eswatini, Guinée équatoriale, Afrique du Sud…).
+export const capitalesBank: RawQuestion[] = [
+  // ---------- Faciles ----------
+  { d: 1, q: 'Quelle est la capitale de l’Égypte ?', a: 'Le Caire', w: ['Alexandrie', 'Gizeh', 'Louxor'] },
+  { d: 1, q: 'Quelle est la capitale du Ghana ?', a: 'Accra', w: ['Kumasi', 'Lagos', 'Lomé'] },
+  { d: 1, q: 'Quelle est la capitale du Nigeria ?', a: 'Abuja', w: ['Lagos', 'Kano', 'Ibadan'], e: 'Lagos est la plus grande ville du pays, mais la capitale est Abuja depuis 1991.' },
+  { d: 1, q: 'Quelle est la capitale du Sénégal ?', a: 'Dakar', w: ['Thiès', 'Saint-Louis', 'Banjul'] },
+  { d: 1, q: 'Quelle est la capitale du Mali ?', a: 'Bamako', w: ['Tombouctou', 'Dakar', 'Niamey'] },
+  { d: 1, q: 'Quelle est la capitale du Maroc ?', a: 'Rabat', w: ['Casablanca', 'Marrakech', 'Tanger'] },
+  { d: 1, q: 'Quelle est la capitale de l’Algérie ?', a: 'Alger', w: ['Oran', 'Constantine', 'Tunis'] },
+  { d: 1, q: 'Quelle est la capitale de la Tunisie ?', a: 'Tunis', w: ['Sfax', 'Alger', 'Tripoli'] },
+  { d: 1, q: 'Quelle est la capitale du Cameroun ?', a: 'Yaoundé', w: ['Douala', 'Libreville', 'Bangui'] },
+  { d: 1, q: 'Quelle est la capitale de la République démocratique du Congo ?', a: 'Kinshasa', w: ['Brazzaville', 'Lubumbashi', 'Luanda'] },
+  { d: 1, q: 'Quelle est la capitale de l’Éthiopie ?', a: 'Addis-Abeba', w: ['Nairobi', 'Asmara', 'Khartoum'] },
+  { d: 1, q: 'Quelle est la capitale du Togo ?', a: 'Lomé', w: ['Cotonou', 'Accra', 'Abidjan'] },
+  { d: 1, q: 'Quelle est la capitale du Burkina Faso ?', a: 'Ouagadougou', w: ['Bobo-Dioulasso', 'Niamey', 'Bamako'] },
+  { d: 1, q: 'Libreville est la capitale de quel pays ?', a: 'Le Gabon', w: ['Le Congo', 'Le Cameroun', 'La Guinée'] },
+
+  // ---------- Moyennes ----------
+  { d: 2, q: 'Quelle est la capitale de l’Ouganda ?', a: 'Kampala', w: ['Entebbe', 'Nairobi', 'Kigali'] },
+  { d: 2, q: 'Quelle est la capitale du Rwanda ?', a: 'Kigali', w: ['Gitega', 'Kampala', 'Dodoma'] },
+  { d: 2, q: 'Quelle est la capitale de la Zambie ?', a: 'Lusaka', w: ['Harare', 'Lilongwe', 'Livingstone'] },
+  { d: 2, q: 'Quelle est la capitale du Zimbabwe ?', a: 'Harare', w: ['Bulawayo', 'Lusaka', 'Maputo'] },
+  { d: 2, q: 'Quelle est la capitale du Mozambique ?', a: 'Maputo', w: ['Beira', 'Harare', 'Lusaka'] },
+  { d: 2, q: 'Quelle est la capitale de l’Angola ?', a: 'Luanda', w: ['Huambo', 'Kinshasa', 'Windhoek'] },
+  { d: 2, q: 'Quelle est la capitale de Madagascar ?', a: 'Antananarivo', w: ['Toamasina', 'Mahajanga', 'Antsirabe'] },
+  { d: 2, q: 'Quelle est la capitale du Tchad ?', a: 'N’Djamena', w: ['Moundou', 'Abéché', 'Bangui'] },
+  { d: 2, q: 'Quelle est la capitale de la République du Congo ?', a: 'Brazzaville', w: ['Kinshasa', 'Pointe-Noire', 'Libreville'] },
+  { d: 2, q: 'Quelle est la capitale de la Mauritanie ?', a: 'Nouakchott', w: ['Nouadhibou', 'Dakar', 'Bamako'] },
+  { d: 2, q: 'Quelle est la capitale du Soudan ?', a: 'Khartoum', w: ['Omdurman', 'Juba', 'Port-Soudan'] },
+  { d: 2, q: 'Quelle est la capitale de la Libye ?', a: 'Tripoli', w: ['Benghazi', 'Tunis', 'Syrte'] },
+  { d: 2, q: 'Quelle est la capitale de la Sierra Leone ?', a: 'Freetown', w: ['Monrovia', 'Conakry', 'Bo'] },
+  { d: 2, q: 'Quelle est la capitale du Liberia ?', a: 'Monrovia', w: ['Freetown', 'Accra', 'Conakry'] },
+  { d: 2, q: 'Quelle est la capitale de la Somalie ?', a: 'Mogadiscio', w: ['Hargeisa', 'Djibouti', 'Addis-Abeba'] },
+  { d: 2, q: 'Quelle est la capitale de la Namibie ?', a: 'Windhoek', w: ['Walvis Bay', 'Gaborone', 'Luanda'] },
+  { d: 2, q: 'Quelle est la capitale du Botswana ?', a: 'Gaborone', w: ['Francistown', 'Windhoek', 'Maseru'] },
+  { d: 2, q: 'Niamey est la capitale de quel pays ?', a: 'Le Niger', w: ['Le Mali', 'Le Tchad', 'Le Burkina Faso'] },
+  { d: 2, q: 'Conakry est la capitale de quel pays ?', a: 'La Guinée', w: ['La Guinée-Bissau', 'La Sierra Leone', 'Le Liberia'] },
+  { d: 2, q: 'Quelle est la capitale politique de la Côte d’Ivoire ?', a: 'Yamoussoukro', w: ['Abidjan', 'Bouaké', 'Korhogo'], e: 'Abidjan est la capitale économique, mais la capitale politique est Yamoussoukro.' },
+
+  // ---------- Difficiles ----------
+  { d: 3, q: 'Quelle est la capitale du Malawi ?', a: 'Lilongwe', w: ['Blantyre', 'Zomba', 'Lusaka'] },
+  { d: 3, q: 'Quelle est la capitale de l’Érythrée ?', a: 'Asmara', w: ['Massawa', 'Mekele', 'Djibouti'] },
+  { d: 3, q: 'Quel pays africain porte le même nom que sa capitale ?', a: 'Djibouti', w: ['La Gambie', 'Les Seychelles', 'Les Comores'] },
+  { d: 3, q: 'Quelle est la capitale de la Gambie ?', a: 'Banjul', w: ['Serrekunda', 'Dakar', 'Bissau'] },
+  { d: 3, q: 'Bissau est la capitale de quel pays ?', a: 'La Guinée-Bissau', w: ['La Guinée', 'La Gambie', 'Le Sénégal'] },
+  { d: 3, q: 'Quelle est la capitale du Cap-Vert ?', a: 'Praia', w: ['Mindelo', 'Dakar', 'Sal'] },
+  { d: 3, q: 'Quelle est la capitale des Comores ?', a: 'Moroni', w: ['Mutsamudu', 'Dzaoudzi', 'Antananarivo'] },
+  { d: 3, q: 'Quelle est la capitale de Maurice ?', a: 'Port-Louis', w: ['Curepipe', 'Victoria', 'Saint-Denis'] },
+  { d: 3, q: 'Quelle est la capitale des Seychelles ?', a: 'Victoria', w: ['Port-Louis', 'Mahé', 'Praslin'] },
+  { d: 3, q: 'Quelle est la capitale du Lesotho ?', a: 'Maseru', w: ['Mohale’s Hoek', 'Bloemfontein', 'Mbabane'] },
+  { d: 3, q: 'Quelle est la capitale du Soudan du Sud ?', a: 'Juba', w: ['Malakal', 'Khartoum', 'Wau'] },
+  { d: 3, q: 'Quelle est la capitale de la République centrafricaine ?', a: 'Bangui', w: ['Bambari', 'Brazzaville', 'N’Djamena'] },
+  { d: 3, q: 'São Tomé est la capitale de quel pays ?', a: 'São Tomé-et-Príncipe', w: ['Le Cap-Vert', 'La Guinée équatoriale', 'Les Comores'] },
+  { d: 3, q: 'Quelle est la capitale officielle de la Tanzanie ?', a: 'Dodoma', w: ['Dar es Salaam', 'Arusha', 'Zanzibar'], e: 'Dar es Salaam est la plus grande ville, mais la capitale officielle est Dodoma.' },
+  { d: 3, q: 'Combien de capitales l’Afrique du Sud compte-t-elle ?', a: 'Trois', w: ['Une', 'Deux', 'Quatre'], e: 'Pretoria (exécutive), Le Cap (législative) et Bloemfontein (judiciaire).' },
+];

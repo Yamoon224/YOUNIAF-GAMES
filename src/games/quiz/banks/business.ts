@@ -53,7 +53,7 @@ export const businessBank: RawQuestion[] = [
   { d: 3, q: 'En quelle année le service M-Pesa a-t-il été lancé au Kenya ?', a: '2007', w: ['2001', '2012', '2015'] },
   { d: 3, q: 'Combien d’États membres compte l’OHADA ?', a: '17', w: ['8', '12', '25'] },
   { d: 3, q: 'Que signifie le sigle UEMOA ?', a: 'Union économique et monétaire ouest-africaine', w: ['Union européenne des marchés d’Orient et d’Afrique', 'Union des États et mines de l’Ouest africain', 'Union économique des marchés ouverts d’Afrique'] },
-  { d: 3, q: 'Quel pays abrite la plus grande place boursière d’Afrique, la Bourse de Johannesburg ?', a: 'L’Afrique du Sud', w: ['Le Nigeria', 'L’Égypte', 'Le Maroc'] },
+  { d: 3, q: 'Quel pays abrite la plus grande place boursière d’Afrique ?', a: 'L’Afrique du Sud', w: ['Le Nigeria', 'L’Égypte', 'Le Maroc'] },
   { d: 3, q: 'Que signifie l’indicateur ROI ?', a: 'Retour sur investissement', w: ['Revenu d’origine intérieure', 'Registre des opérations internes', 'Rapport sur l’organisation industrielle'] },
   { d: 3, q: 'Qu’appelle-t-on une « licorne » dans le monde des startups ?', a: 'Une startup valorisée à plus d’un milliard de dollars', w: ['Une startup en faillite', 'Une startup qui n’a pas de clients', 'Une startup détenue par l’État'] },
   { d: 3, q: 'Quelle zone monétaire utilise le franc CFA en Afrique centrale ?', a: 'La CEMAC', w: ['L’UEMOA', 'La CEDEAO', 'La SADC'] },
